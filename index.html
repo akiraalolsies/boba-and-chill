@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eee7">
+  <meta name="description" content="Discover Boba & Chill Salzburg: bubble tea, milk teas, fruit teas and Asian snacks at Rudolfskai 4. Explore the menu, opening hours and directions.">
+  <meta property="og:title" content="Boba & Chill Salzburg — Bubble Tea & Good Moments">
+  <meta property="og:description" content="Find your next favourite bubble tea in Salzburg. Explore the menu and visit us at Rudolfskai.">
+  <meta property="og:type" content="website">
+  <title>Boba & Chill Salzburg — Bubble Tea & Good Moments</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e9aaa0'/%3E%3Cpath d='M20 17h24l-3 36H23z' fill='%23fff8ef' stroke='%23523d32' stroke-width='2'/%3E%3Cpath d='M32 17l5-12' stroke='%23523d32' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M23 35h18l-2 17H25z' fill='%23b87550'/%3E%3Ccircle cx='28' cy='48' r='2.5' fill='%233a2924'/%3E%3Ccircle cx='36' cy='45' r='2.5' fill='%233a2924'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#2f2925;--muted:#766b63;--cream:#fbf8f3;--paper:#fffdf9;
+      --pink:#e9aaa0;--pink-pale:#f6e5df;--coral:#c96f61;--green:#62775d;
+      --green-pale:#e8eee4;--line:#e9dfd6;--sand:#f1e7dc;--shadow:0 18px 55px rgba(58,42,32,.09);
+      --serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;
+      --radius:24px;--max:1200px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    body.lock{overflow:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    :focus-visible{outline:3px solid #8b9b80;outline-offset:3px}
+    .container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+    .announcement{background:var(--ink);color:#fff8f1;text-align:center;padding:9px 16px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+    .announcement a{color:#f4c9bf;text-decoration:underline;text-underline-offset:3px}
+    .site-header{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.94);backdrop-filter:blur(16px);border-bottom:1px solid rgba(233,223,214,.8)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:26px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:max-content}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--pink-pale);display:grid;place-items:center}
+    .brand-mark svg{width:25px;height:25px}
+    .brand-name{font-family:var(--display);font-size:19px;line-height:1;font-weight:800;letter-spacing:-.8px}
+    .brand-name span{color:var(--coral)}
+    .nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700;color:#645951}
+    .nav-links a{transition:color .2s}
+    .nav-links a:hover{color:var(--coral)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .button{border:1px solid transparent;border-radius:999px;padding:13px 19px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.01em;transition:transform .2s,background .2s,border-color .2s}
+    .button:hover{transform:translateY(-2px)}
+    .button-dark{background:var(--ink);color:white}
+    .button-dark:hover{background:#554238}
+    .button-light{background:var(--paper);border-color:var(--line);color:var(--ink)}
+    .button-light:hover{border-color:#cdb9aa}
+    .button-coral{background:var(--coral);color:white}
+    .button-coral:hover{background:#ad5e52}
+    .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink)}
+    .hero{padding:60px 0 70px;display:grid;grid-template-columns:.94fr 1.06fr;gap:55px;align-items:center}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--display);letter-spacing:-.055em}
+    h1{font-size:clamp(54px,6.6vw,86px);line-height:.99;font-weight:700;margin:20px 0 23px;max-width:610px}
+    h1 em{font-family:var(--serif);font-weight:400;color:var(--coral);letter-spacing:-.06em}
+    .hero-copy{font-size:16px;line-height:1.85;color:var(--muted);max-width:475px;margin-bottom:0}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
+    .hero-meta{display:flex;align-items:center;gap:17px;margin-top:27px;color:var(--muted);font-size:11px}
+    .meta-rating{display:flex;align-items:center;gap:7px}
+    .stars{color:#c18c45;letter-spacing:2px;font-size:13px}
+    .hero-photo{height:535px;position:relative;border-radius:6px 130px 6px 6px;overflow:hidden;background:#e8d8ca}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .photo-caption{position:absolute;left:20px;bottom:20px;background:rgba(255,253,249,.93);backdrop-filter:blur(10px);padding:13px 16px;border-radius:5px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+    .photo-caption span{display:block;color:var(--muted);font-weight:500;letter-spacing:0;text-transform:none;margin-top:4px}
+    .hero-stamp{position:absolute;right:24px;top:24px;width:94px;height:94px;border:1px solid rgba(255,255,255,.8);border-radius:50%;display:grid;place-items:center;color:white;text-align:center;font-family:var(--serif);font-size:14px;line-height:1.1;transform:rotate(9deg);text-shadow:0 1px 9px #0005}
+    .trustbar{border-block:1px solid var(--line);background:#f6f0e9}
+    .trust-items{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:11px;color:#62584f;font-size:11px;font-weight:700}
+    .trust-icon{width:31px;height:31px;border-radius:50%;background:var(--green-pale);display:grid;place-items:center;color:var(--green);font-size:14px}
+    section{padding:94px 0}
+    .section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:34px}
+    .section-kicker{color:var(--coral);font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .section-title{font-size:clamp(36px,4.7vw,56px);line-height:1.05;font-weight:700;margin:12px 0 0}
+    .section-intro{max-width:400px;color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+    .menu-section{background:var(--paper)}
+    .menu-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px;flex-wrap:wrap}
+    .tabs{display:flex;gap:7px;flex-wrap:wrap}
+    .tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 15px;border-radius:999px;font-size:11px;font-weight:800;transition:.2s}
+    .tab[aria-pressed="true"],.tab:hover{background:var(--ink);color:white;border-color:var(--ink)}
+    .search-wrap{position:relative;min-width:230px}
+    .search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;color:#8b7d72}
+    .search-input{width:100%;border:1px solid var(--line);border-radius:999px;background:#fff;padding:11px 15px 11px 40px;font-size:12px;outline:none}
+    .search-input:focus{border-color:#b9a497;box-shadow:0 0 0 3px #e9aaa022}
+    .menu-status{font-size:11px;color:var(--muted);margin:0 0 17px}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .menu-card{border:1px solid var(--line);border-radius:15px;padding:21px;background:white;min-height:190px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+    .menu-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#d7c6b8}
+    .menu-card-top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+    .menu-category{font-size:9px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:var(--green)}
+    .menu-price{font-family:var(--display);font-size:15px;font-weight:800;white-space:nowrap}
+    .menu-card h3{font-size:19px;letter-spacing:-.045em;margin:19px 0 7px}
+    .menu-desc{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 15px}
+    .menu-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+    .size-label{font-size:10px;color:#8b7d72}
+    .details-link{border:0;background:none;color:var(--coral);font-size:10px;font-weight:800;padding:6px 0}
+    .menu-empty{grid-column:1/-1;padding:55px 20px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted);font-size:13px}
+    .menu-footnote{display:flex;justify-content:space-between;gap:25px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.7}
+    .menu-footnote strong{color:var(--ink)}
+    .menu-order{white-space:nowrap;align-self:start}
+    .feature{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+    .feature-gallery{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:220px 190px;gap:12px}
+    .feature-gallery figure{margin:0;overflow:hidden;background:var(--sand)}
+    .feature-gallery figure:first-child{grid-row:1/3;border-radius:5px 90px 5px 5px}
+    .feature-gallery figure:nth-child(2){border-radius:5px}
+    .feature-gallery figure:nth-child(3){border-radius:5px 5px 45px 5px}
+    .feature-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+    .feature-gallery figure:hover img{transform:scale(1.035)}
+    .feature-copy h2{font-size:clamp(39px,4.8vw,57px);line-height:1.04;margin:14px 0 18px}
+    .feature-copy p{font-size:13px;line-height:1.9;color:var(--muted)}
+    .feature-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+    .feature-point{border-top:1px solid var(--line);padding-top:12px}
+    .feature-point strong{display:block;font-family:var(--display);font-size:14px;margin-bottom:4px}
+    .feature-point span{font-size:10px;color:var(--muted);line-height:1.5}
+    .review-section{background:#f4eee7}
+    .review-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:stretch}
+    .rating-panel{background:var(--green);color:white;border-radius:6px 70px 6px 6px;padding:35px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+    .rating-panel .section-kicker{color:#d9e2d2}
+    .rating-big{font-family:var(--display);font-size:62px;font-weight:700;letter-spacing:-.07em;margin:18px 0 2px}
+    .rating-panel p{font-size:11px;color:#e5e9e1;line-height:1.7;margin:12px 0 0}
+    .rating-panel .stars{color:#f3d19b;font-size:17px}
+    .review-stack{display:grid;gap:12px}
+    .review-card{background:var(--paper);border:1px solid var(--line);padding:24px;border-radius:5px}
+    .review-card blockquote{font-family:var(--serif);font-size:21px;line-height:1.45;margin:12px 0 17px}
+    .review-meta{display:flex;justify-content:space-between;gap:15px;align-items:center;font-size:10px;color:var(--muted)}
+    .review-meta strong{color:var(--ink);font-size:11px}
+    .visit-section{background:var(--paper)}
+    .visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+    .map-panel{border:1px solid var(--line);border-radius:6px 70px 6px 6px;overflow:hidden;min-height:450px;background:#e9e5dc;position:relative}
+    .map-panel iframe{width:100%;height:100%;min-height:450px;border:0;display:block}
+    .map-label{position:absolute;left:16px;top:16px;z-index:2;background:var(--paper);padding:12px 15px;border-radius:5px;box-shadow:0 5px 20px #0001;font-size:11px;font-weight:800;pointer-events:none}
+    .map-label span{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}
+    .visit-info{display:flex;flex-direction:column;gap:13px}
+    .info-card{border:1px solid var(--line);background:white;border-radius:5px;padding:24px}
+    .info-card h3{font-size:20px;margin:0 0 17px}
+    .address-line{display:flex;gap:13px;align-items:start;margin-bottom:18px}
+    .address-icon{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--pink-pale);display:grid;place-items:center;color:var(--coral)}
+    .address-line strong{display:block;font-size:12px;margin:1px 0 5px}
+    .address-line p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+    .address-line a{text-decoration:underline;text-underline-offset:3px}
+    .visit-buttons{display:flex;gap:8px;flex-wrap:wrap}
+    .visit-buttons .button{font-size:10px;padding:11px 14px}
+    .hours-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:10px}
+    .hours-head h3{margin:0}
+    .open-state{font-size:10px;font-weight:800;padding:7px 10px;border-radius:999px;background:#f2eee7;color:#74685e}
+    .open-state.open{background:#e8f0e5;color:#45613f}
+    .open-state.closed{background:#f8e8e4;color:#a65348}
+    .hours-table{width:100%;border-collapse:collapse;font-size:11px}
+    .hours-table td{padding:8px 0;border-bottom:1px solid #f1eae3;color:var(--muted)}
+    .hours-table td:last-child{text-align:right;color:var(--ink);font-weight:700}
+    .hours-table tr.today td{color:var(--green);font-weight:800}
+    .hours-note{font-size:9px;color:var(--muted);line-height:1.6;margin:11px 0 0}
+    .address-caveat{background:#fbf4eb;border-left:3px solid #c89b68;padding:11px 13px;color:#796b5e;font-size:10px;line-height:1.6}
+    .social-row{display:flex;gap:10px;flex-wrap:wrap}
+    .social-row a{font-size:10px;font-weight:800;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+    .footer{background:var(--ink);color:#f7eee7;padding:45px 0 25px}
+    .footer-main{display:flex;justify-content:space-between;gap:35px;align-items:start;padding-bottom:34px;border-bottom:1px solid #ffffff24}
+    .footer-brand{font-family:var(--display);font-size:22px;font-weight:800;letter-spacing:-1px}
+    .footer-brand span{color:#e9aaa0}
+    .footer-main p{font-size:11px;color:#c5b9af;line-height:1.7;max-width:300px;margin:12px 0 0}
+    .footer-links{display:flex;gap:22px;flex-wrap:wrap;font-size:11px;color:#e5d9d0}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:18px;color:#b8aaa0;font-size:9px}
+    .back-top{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:white;box-shadow:var(--shadow);z-index:30;opacity:0;pointer-events:none;transform:translateY(8px);transition:.2s}
+    .back-top.visible{opacity:1;pointer-events:auto;transform:none}
+    dialog{border:0;border-radius:18px;padding:0;width:min(480px,calc(100% - 30px));box-shadow:0 30px 100px #1f171355;color:var(--ink)}
+    dialog::backdrop{background:#211b18a8;backdrop-filter:blur(4px)}
+    .modal-inner{padding:28px}
+    .modal-close{float:right;border:1px solid var(--line);background:white;border-radius:50%;width:34px;height:34px;font-size:18px}
+    .modal-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--green);font-weight:800;margin-top:12px}
+    .modal-inner h2{font-size:29px;margin:10px 0}
+    .modal-inner p{font-size:12px;color:var(--muted);line-height:1.7}
+    .modal-sizes{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+    .size-pill{border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:11px}
+    .size-pill strong{display:block;font-family:var(--display);font-size:15px;color:var(--ink);margin-top:3px}
+    .modal-note{background:#f7f1e9;padding:12px;border-radius:9px;font-size:10px;color:var(--muted);line-height:1.6}
+    .modal-action{margin-top:20px}
+    @media(max-width:980px){
+      .nav-links{gap:17px}.hero{gap:32px}.hero-photo{height:465px}
+      .menu-grid{grid-template-columns:repeat(2,1fr)}.feature{gap:35px}
+      .review-layout{grid-template-columns:.9fr 1.1fr}
+    }
+    @media(max-width:760px){
+      .container{width:min(var(--max),calc(100% - 34px))}
+      .announcement{font-size:9px}
+      .nav{height:70px}.nav-links,.nav-actions .button{display:none}.menu-toggle{display:grid;place-items:center}
+      .nav-links.mobile-open{display:flex;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:20px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;box-shadow:0 16px 25px #30251f0c}
+      .nav-links.mobile-open a{padding:13px 0;border-bottom:1px solid var(--line)}
+      .hero{grid-template-columns:1fr;padding:44px 0 50px;gap:35px}
+      h1{font-size:clamp(51px,12vw,76px)}
+      .hero-photo{height:430px;border-radius:5px 90px 5px 5px}
+      section{padding:68px 0}
+      .section-top{display:block}.section-intro{margin-top:16px}
+      .feature,.review-layout,.visit-grid{grid-template-columns:1fr}
+      .feature-gallery{grid-template-rows:190px 160px}
+      .rating-panel{min-height:250px}
+      .map-panel,.map-panel iframe{min-height:360px}
+      .footer-main{flex-direction:column}
+    }
+    @media(max-width:480px){
+      .hero-photo{height:350px}.hero-meta{flex-wrap:wrap}
+      .menu-toolbar{align-items:stretch}.search-wrap{width:100%}.tabs{gap:6px}
+      .tab{padding:9px 11px;font-size:10px}
+      .menu-grid{grid-template-columns:1fr}
+      .menu-card{min-height:165px}
+      .menu-footnote{display:block}.menu-order{margin-top:12px}
+      .feature-gallery{grid-template-rows:165px 135px;gap:8px}
+      .feature-points{gap:12px}
+      .review-card blockquote{font-size:18px}
+      .info-card{padding:20px}
+      .footer-links{gap:15px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <div class="announcement">A little bubble tea break in Salzburg <span aria-hidden="true">·</span> <a href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online</a></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Boba and Chill home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M12 5h9l-1.6 23h-6L12 5Z" fill="#fffdf9" stroke="#514037" stroke-width="1.5"/><path d="m17 5 4-4" stroke="#514037" stroke-width="2" stroke-linecap="round"/><path d="M13.2 17h6.5l-.7 10h-5.1l-.7-10Z" fill="#b87953"/><circle cx="15" cy="24" r="1.3" fill="#33241e"/><circle cx="18" cy="22" r="1.3" fill="#33241e"/></svg>
+        </span>
+        <span class="brand-name">boba & chill<span>.</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="button button-dark" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="container hero" aria-labelledby="heroTitle">
+      <div>
+        <div class="eyebrow">Bubble tea in the heart of Salzburg</div>
+        <h1 id="heroTitle">A little sip.<br>A little <em>happy.</em></h1>
+        <p class="hero-copy">Take a pause from the day and find your kind of bubble tea. From creamy milk teas to bright fruit flavours, there’s something to explore at Boba & Chill.</p>
+        <div class="hero-buttons">
+          <a class="button button-dark" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a>
+          <a class="button button-light" href="#visit">Find the shop</a>
+          <a class="button button-coral" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-rating"><span class="stars" aria-label="5 stars">★★★★★</span><strong>4.5 / 5</strong></span>
+          <span>Google listing · 588 reviews*</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://static.wixstatic.com/media/812c06_5d01b690f26247ddb75bd8344201e27e~mv2.jpg/v1/fill/w_1200%2Ch_1000%2Cal_c%2Cq_90/812c06_5d01b690f26247ddb75bd8344201e27e~mv2.jpg" alt="Boba & Chill branded bubble tea cups in pink, cream and lavender" fetchpriority="high">
+        <div class="hero-stamp" aria-hidden="true">made for<br>your little<br>break</div>
+        <div class="photo-caption">Boba & Chill · Salzburg<span>Real brand photography</span></div>
+      </div>
+    </section>
+
+    <div class="trustbar">
+      <div class="container trust-items">
+        <div class="trust-item"><span class="trust-icon">✳</span> Milk tea & fruit tea</div>
+        <div class="trust-item"><span class="trust-icon">◌</span> 400 ml & 600 ml options</div>
+        <div class="trust-item"><span class="trust-icon">⌖</span> Salzburg city centre</div>
+        <div class="trust-item"><span class="trust-icon">↗</span> Online ordering available</div>
+      </div>
+    </div>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-top">
+          <div><div class="section-kicker">The menu</div><h2 class="section-title">Find your next favourite.</h2></div>
+          <p class="section-intro">Browse the drinks and snack items currently listed on the shop’s online ordering menu. Prices are shown in euros.</p>
+        </div>
+        <div class="menu-toolbar">
+          <div class="tabs" role="group" aria-label="Filter menu by category" id="menuTabs">
+            <button class="tab" data-category="all" aria-pressed="true">All items</button>
+            <button class="tab" data-category="Milk Teas" aria-pressed="false">Milk teas</button>
+            <button class="tab" data-category="Fruit Teas" aria-pressed="false">Fruit teas</button>
+            <button class="tab" data-category="Snacks" aria-pressed="false">Snacks</button>
+          </div>
+          <label class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input class="search-input" id="menuSearch" type="search" placeholder="Search the menu…" aria-label="Search menu">
+          </label>
+        </div>
+        <p class="menu-status" id="menuStatus" aria-live="polite">Loading menu…</p>
+        <div class="menu-grid" id="menuGrid"></div>
+        <div class="menu-footnote">
+          <div><strong>About sizes & toppings</strong><br>Where listed, drinks are available in 0.4 l and/or 0.6 l. The ordering menu lists Milk Teas, Fruit Teas and Snacks; the two Blue Sky special drinks appear within its Milk Teas section. Milk Teas and Fruit Teas are described as served with a topping of choice. The complete topping selection and any further customisations are not published in the menu data we could verify.</div>
+          <a class="button button-dark menu-order" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Full ordering menu ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container feature">
+        <div class="feature-gallery" aria-label="Boba & Chill brand photographs">
+          <figure><img loading="lazy" src="https://cdn.prod.website-files.com/614e1b5a376992a6d02fc359/619d1a9521fcebfd0bfd229d_Bubble%20Tea%20in%20Salzburg.jpg" alt="Boba & Chill drink held outdoors in Salzburg"></figure>
+          <figure><img loading="lazy" src="https://uploads-ssl.webflow.com/614e1b5a376992a6d02fc359/619d1a9dc0ec74715590b7dd_Salzburg%20Bubble%20Tea%20Shop.jpg" alt="Three Boba & Chill bubble tea cups"></figure>
+          <figure><img loading="lazy" src="https://cdn.prod.website-files.com/614e1b5a376992a6d02fc359/619d00830ac3884861945127_Bubble%20Tea%20Salzburg%20%C3%96sterreich.jpg" alt="Creamy Boba & Chill bubble tea with tapioca pearls"></figure>
+        </div>
+        <div class="feature-copy">
+          <div class="section-kicker">A local bubble tea stop</div>
+          <h2>Made for a pause in the city.</h2>
+          <p>Boba & Chill is a Salzburg bubble tea shop with milk teas, fruit teas and Asian snack options. Its own brand website describes freshly brewed tea, bubble toppings and reusable cups as part of its approach.</p>
+          <p>Whether you’re taking a break between plans or picking up a drink to go, stop by and explore the menu for yourself.</p>
+          <div class="feature-points">
+            <div class="feature-point"><strong>Milk & fruit teas</strong><span>Two main drink categories on the current order menu.</span></div>
+            <div class="feature-point"><strong>Choose your size</strong><span>Many drinks are listed in 400 ml and 600 ml.</span></div>
+          </div>
+          <a class="button button-light" href="https://www.bubbleteasalzburg.at/" target="_blank" rel="noopener">Visit the brand website ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="review-section" id="reviews">
+      <div class="container">
+        <div class="section-top">
+          <div><div class="section-kicker">Customer notes</div><h2 class="section-title">Good words from guests.</h2></div>
+          <p class="section-intro">A couple of genuine review highlights. Ratings and review counts can change, so use the source links for the latest figures.</p>
+        </div>
+        <div class="review-layout">
+          <div class="rating-panel">
+            <div><div class="section-kicker">Google listing snapshot</div><div class="rating-big">4.5<span style="font-size:24px">/5</span></div><div class="stars">★★★★★</div><p>588 reviews in the business listing information supplied for this project. This is a displayed snapshot, not a live Google feed.</p></div>
+            <a class="button button-light" href="https://www.google.com/maps/search/?api=1&query=Boba+and+Chill+Salzburg" target="_blank" rel="noopener">Read Google reviews ↗</a>
+          </div>
+          <div class="review-stack">
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“Great Boba. My son & I both enjoyed the Brown Sugar and Salted Caramel Milk Teas and the Brown Sugar Tapioca Boba had a nice, rich flavor to them.”</blockquote>
+              <div class="review-meta"><strong>Stephen Hartswick</strong><span>Google · 5/5 · review supplied in brief</span></div>
+            </article>
+            <article class="review-card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>“Tasty, well packed. Everything perfect. Would gladly order again.”</blockquote>
+              <div class="review-meta"><strong>Rosi</strong><span>Lieferando · 5/5 · 1 May 2026 · translated from German</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit-section" id="visit">
+      <div class="container">
+        <div class="section-top">
+          <div><div class="section-kicker">Come find us</div><h2 class="section-title">Your next stop in Salzburg.</h2></div>
+          <p class="section-intro">The map below is a live, interactive Google Maps embed. Zoom, pan or open directions to plan your visit.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="map-panel">
+            <div class="map-label">Boba & Chill <span>Rudolfskai 4 · Salzburg</span></div>
+            <iframe title="Interactive Google Map showing Boba & Chill at Rudolfskai 4, Salzburg" src="https://www.google.com/maps?q=Boba%20and%20Chill%2C%20Rudolfskai%204%2C%205020%20Salzburg%2C%20Austria&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+          <div class="visit-info">
+            <div class="info-card">
+              <h3>Visit the shop</h3>
+              <div class="address-line"><span class="address-icon" aria-hidden="true">⌖</span><div><strong>Address</strong><p>Rudolfskai 4<br>5020 Salzburg, Austria</p></div></div>
+              <div class="address-line"><span class="address-icon" aria-hidden="true">☎</span><div><strong>Call</strong><p><a href="tel:+436602233184">+43 660 2233184</a></p></div></div>
+              <div class="visit-buttons">
+                <a class="button button-dark" href="https://www.google.com/maps/dir/?api=1&destination=Rudolfskai%204%2C%205020%20Salzburg%2C%20Austria" target="_blank" rel="noopener">Get directions ↗</a>
+                <a class="button button-light" href="https://www.google.com/maps/search/?api=1&query=Boba+and+Chill+Rudolfskai+4+Salzburg" target="_blank" rel="noopener">Open in Maps ↗</a>
+                <a class="button button-light" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="hours-head"><h3>Opening hours</h3><span class="open-state" id="openState">Checking…</span></div>
+              <table class="hours-table" aria-label="Regular opening hours">
+                <tbody id="hoursBody">
+                  <tr data-day="1"><td>Monday</td><td>11:00 – 19:30</td></tr>
+                  <tr data-day="2"><td>Tuesday</td><td>11:00 – 19:30</td></tr>
+                  <tr data-day="3"><td>Wednesday</td><td>11:00 – 19:30</td></tr>
+                  <tr data-day="4"><td>Thursday</td><td>11:00 – 19:30</td></tr>
+                  <tr data-day="5"><td>Friday</td><td>11:00 – 21:00</td></tr>
+                  <tr data-day="6"><td>Saturday</td><td>11:00 – 21:00</td></tr>
+                  <tr data-day="0"><td>Sunday</td><td>11:00 – 21:00</td></tr>
+                </tbody>
+              </table>
+              <p class="hours-note" id="hoursNote">Regular hours from the current business listing. Other brand and directory pages publish different schedules. Public holidays and temporary changes may differ; confirm before travelling.</p>
+            </div>
+            <div class="address-caveat"><strong>Address note:</strong> The local business listing and supplied details show Rudolfskai 4. The shop’s linked ordering and brand pages still display Rudolfskai 2. Please confirm the exact entrance with the business before publishing this as its official address.</div>
+            <div class="info-card">
+              <h3>Follow along</h3>
+              <div class="social-row">
+                <a href="https://www.instagram.com/bobaandchill_sbg/" target="_blank" rel="noopener">Instagram ↗</a>
+                <a href="https://www.facebook.com/Boba-and-Chill-114787840238585" target="_blank" rel="noopener">Facebook ↗</a>
+                <a href="https://www.bubbleteasalzburg.at/" target="_blank" rel="noopener">Official website ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div><div class="footer-brand">boba & chill<span>.</span></div><p>Bubble tea and Asian snacks in Salzburg. Explore the menu, check the hours and plan your visit.</p></div>
+        <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Boba & Chill Salzburg</span><span>Menu and prices are transcribed from the online ordering menu and may change.</span></div>
+    </div>
+  </footer>
+
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <dialog id="productDialog" aria-labelledby="dialogTitle">
+    <div class="modal-inner">
+      <button class="modal-close" id="dialogClose" aria-label="Close details">×</button>
+      <div class="modal-kicker" id="dialogCategory"></div>
+      <h2 id="dialogTitle"></h2>
+      <p id="dialogDescription"></p>
+      <div class="modal-sizes" id="dialogSizes"></div>
+      <div class="modal-note" id="dialogNote"></div>
+      <a class="button button-dark modal-action" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order through Lieferando ↗</a>
+    </div>
+  </dialog>
+
+  <script>
+    // Menu data transcribed from the shop's public online ordering page.
+    // Product details not published by the shop are intentionally left unspecified.
+    const menuItems = [
+      {name:"Taro Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",6.20],["0.6 l",7.60]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["taro","milk","topping"]},
+      {name:"Thai Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",6.20],["0.6 l",7.50]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["thai","milk","topping"]},
+      {name:"Matcha Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["matcha","milk","topping"]},
+      {name:"Milk Brown Sugar",category:"Milk Teas",sizes:[["0.4 l",6.50],["0.6 l",7.50]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["brown sugar","milk","topping"],deal:true},
+      {name:"Brown Sugar Tapioka Latte",category:"Milk Teas",sizes:[["0.4 l",6.50],["0.6 l",7.50]],description:"The menu specifically lists tapioca for this drink.",tags:["brown sugar","tapioca","latte"]},
+      {name:"Oreo Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",7.10],["0.6 l",8.10]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["oreo","milk","topping"]},
+      {name:"Salted Caramel",category:"Milk Teas",sizes:[["0.4 l",7.00],["0.6 l",7.90]],description:"Listed under Milk Teas. A more detailed ingredient description is not published in the menu.",tags:["salted caramel","milk"]},
+      {name:"Special Strawberry Blue Sky",category:"Milk Teas",special:true,sizes:[["Size not listed",8.50]],description:"A special drink listed at €8.50. The online ordering menu does not show a size or further ingredient details.",tags:["strawberry","special"]},
+      {name:"Special Mango Blue Sky",category:"Milk Teas",special:true,sizes:[["Size not listed",8.50]],description:"A special drink listed at €8.50. The online ordering menu does not show a size or further ingredient details.",tags:["mango","special"]},
+      {name:"First Kiss",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as strawberry, served with a fruit topping of your choice.",tags:["strawberry","fruit tea","topping"]},
+      {name:"Melon Pop",category:"Fruit Teas",sizes:[["0.4 l",6.90],["0.6 l",7.40]],description:"The menu describes this fruit tea as watermelon, served with a fruit topping of your choice.",tags:["watermelon","fruit tea","topping"]},
+      {name:"Beauty Rose",category:"Fruit Teas",sizes:[["0.4 l",6.90],["0.6 l",7.40]],description:"The menu describes this fruit tea as rose petals, served with a fruit topping of your choice.",tags:["rose","rose petals","fruit tea","topping"]},
+      {name:"Mango Dream",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as mango, served with a fruit topping of your choice.",tags:["mango","fruit tea","topping"],deal:true},
+      {name:"Wild Blueberry",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as blueberry, served with a fruit topping of your choice.",tags:["blueberry","fruit tea","topping"]},
+      {name:"Infinity Passion",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as passion fruit / maracuja, served with a fruit topping of your choice.",tags:["passion fruit","maracuja","fruit tea","topping"]},
+      {name:"Refreshing Orange",category:"Fruit Teas",sizes:[["0.4 l",6.10],["0.6 l",6.70]],description:"The menu describes this fruit tea as orange, served with a fruit topping of your choice.",tags:["orange","fruit tea","topping"]},
+      {name:"Cherryberry",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as cherry, served with a fruit topping of your choice.",tags:["cherry","fruit tea","topping"]},
+      {name:"Fruit Bomb",category:"Fruit Teas",sizes:[["0.4 l",6.10],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed flavour and ingredient information is not published.",tags:["fruit tea"],deal:true},
+      {name:"Peaches Tea",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed flavour and ingredient information is not published.",tags:["peach","fruit tea"]},
+      {name:"Sweet Honeydew",category:"Fruit Teas",sizes:[["0.4 l",5.90]],description:"Listed in the Fruit Teas category. Only the 0.4 l size was present in the official ordering menu snapshot used for this page.",tags:["honeydew","fruit tea"]},
+      {name:"Sour Green Apple",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed ingredient information is not published.",tags:["green apple","apple","fruit tea"]},
+      {name:"Magic Lychee",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed ingredient information is not published.",tags:["lychee","fruit tea"]},
+      {name:"Buldak Cheese Cup",category:"Snacks",sizes:[["1 item",4.70]],description:"A spicy cheese cup snack, as described in the online ordering menu.",tags:["buldak","cheese","spicy","snack"]}
+    ];
+
+    const grid=document.getElementById("menuGrid");
+    const status=document.getElementById("menuStatus");
+    const search=document.getElementById("menuSearch");
+    let activeCategory="all";
+    const money=n=>new Intl.NumberFormat("en-AT",{style:"currency",currency:"EUR"}).format(n);
+    const minPrice=item=>Math.min(...item.sizes.map(s=>s[1]));
+    const priceText=item=>{
+      if(item.sizes.length===1)return money(item.sizes[0][1]);
+      return `${money(minPrice(item))} – ${money(Math.max(...item.sizes.map(s=>s[1])))}`;
+    };
+    function renderMenu(){
+      const term=search.value.trim().toLowerCase();
+      const shown=menuItems.filter(item=>{
+        const categoryMatch=activeCategory==="all"||item.category===activeCategory;
+        const haystack=[item.name,item.category,item.description,...item.tags].join(" ").toLowerCase();
+        return categoryMatch&&haystack.includes(term);
+      });
+      status.textContent=`${shown.length} ${shown.length===1?"item":"items"} shown · Prices from the online ordering menu`;
+      if(!shown.length){grid.innerHTML='<div class="menu-empty">No menu items match that search. Try another name or category.</div>';return;}
+      grid.innerHTML=shown.map((item)=>{
+        const idx=menuItems.indexOf(item);
+        const sizes=item.sizes.map(s=>s[0]).filter(s=>s!=="Size not listed").join(" / ")||"Size not listed";
+        return `<article class="menu-card">
+          <div class="menu-card-top"><span class="menu-category">${item.category}${item.special?' · Special':item.deal?' · Online deal section':''}</span><span class="menu-price">${priceText(item)}</span></div>
+          <h3>${item.name}</h3>
+          <p class="menu-desc">${item.description}</p>
+          <div class="menu-card-bottom"><span class="size-label">${sizes}</span><button class="details-link" data-details="${idx}" aria-label="View details for ${item.name}">Details +</button></div>
+        </article>`;
+      }).join("");
+      grid.querySelectorAll("[data-details]").forEach(btn=>btn.addEventListener("click",()=>openDetails(Number(btn.dataset.details))));
+    }
+    document.getElementById("menuTabs").addEventListener("click",e=>{
+      const btn=e.target.closest("[data-category]");if(!btn)return;
+      activeCategory=btn.dataset.category;
+      document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",String(t===btn)));
+      renderMenu();
+    });
+    search.addEventListener("input",renderMenu);
+    const dialog=document.getElementById("productDialog");
+    function openDetails(index){
+      const item=menuItems[index];
+      document.getElementById("dialogCategory").textContent=item.category;
+      document.getElementById("dialogTitle").textContent=item.name;
+      document.getElementById("dialogDescription").textContent=item.description;
+      document.getElementById("dialogSizes").innerHTML=item.sizes.map(s=>`<div class="size-pill">${s[0]}<strong>${money(s[1])}</strong></div>`).join("");
+      document.getElementById("dialogNote").textContent="The published menu does not provide a complete ingredient list, allergen details or a full list of topping choices. Please check directly with the shop if you need this information.";
+      dialog.showModal();
+    }
+    document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
+    dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+
+    // Opening hours are from the current local business listing, using Salzburg time.
+    const schedule={0:["11:00","21:00"],1:["11:00","19:30"],2:["11:00","19:30"],3:["11:00","19:30"],4:["11:00","19:30"],5:["11:00","21:00"],6:["11:00","21:00"]};
+    const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const formatter=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Vienna",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    function viennaNowParts(){
+      const parts=Object.fromEntries(formatter.formatToParts(new Date()).map(p=>[p.type,p.value]));
+      return {day:dayNames.indexOf(parts.weekday),time:`${parts.hour}:${parts.minute}`};
+    }
+    function toMinutes(s){const [h,m]=s.split(":").map(Number);return h*60+m;}
+    function updateHours(){
+      const now=viennaNowParts(),nowM=toMinutes(now.time),today=schedule[now.day];
+      document.querySelectorAll("#hoursBody tr").forEach(row=>row.classList.toggle("today",Number(row.dataset.day)===now.day));
+      const state=document.getElementById("openState"),note=document.getElementById("hoursNote");
+      const isOpen=nowM>=toMinutes(today[0])&&nowM<toMinutes(today[1]);
+      state.textContent=isOpen?"Open now":"Closed";state.className=`open-state ${isOpen?"open":"closed"}`;
+      if(isOpen){note.textContent=`Regular hours today: ${today[0]}–${today[1]} Salzburg local time. Public holidays and temporary changes may differ.`;return;}
+      let nextDay=now.day,daysAhead=0;
+      while(daysAhead<7){
+        nextDay=(nextDay+1)%7;daysAhead++;
+        if(schedule[nextDay]){
+          if(daysAhead===0&&nowM<toMinutes(schedule[nextDay][0]))break;
+          break;
+        }
+      }
+      if(nowM<toMinutes(today[0]))note.textContent=`Opens today at ${today[0]} (Salzburg local time). Public holidays and temporary changes may differ.`;
+      else note.textContent=`Next regular opening: ${dayNames[nextDay]} at ${schedule[nextDay][0]} (Salzburg local time). Public holidays and temporary changes may differ.`;
+    }
+    document.getElementById("year").textContent=new Date().getFullYear();
+    updateHours();
+    const toggle=document.getElementById("menuToggle"),nav=document.getElementById("navLinks");
+    toggle.addEventListener("click",()=>{
+      const open=nav.classList.toggle("mobile-open");
+      toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+    });
+    nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("mobile-open");toggle.setAttribute("aria-expanded","false");}));
+    const backTop=document.getElementById("backTop");
+    window.addEventListener("scroll",()=>backTop.classList.toggle("visible",window.scrollY>550),{passive:true});
+    backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+    renderMenu();
+  </script>
+</body>
+</html>

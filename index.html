@@ -5,20 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7eee7">
   <meta name="description" content="Discover Boba & Chill Salzburg: bubble tea, milk teas, fruit teas and Asian snacks at Rudolfskai 4. Explore the menu, opening hours and directions.">
-  <meta property="og:title" content="Boba & Chill">
+  <meta property="og:title" content="Boba & Chill Salzburg - Bubble Tea & Good Moments">
   <meta property="og:description" content="Find your next favourite bubble tea in Salzburg. Explore the menu and visit us at Rudolfskai.">
   <meta property="og:type" content="website">
-  <title>Boba & Chill Salzburg</title>
+  <title>Boba & Chill Salzburg - Bubble Tea & Good Moments</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e9aaa0'/%3E%3Cpath d='M20 17h24l-3 36H23z' fill='%23fff8ef' stroke='%23523d32' stroke-width='2'/%3E%3Cpath d='M32 17l5-12' stroke='%23523d32' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M23 35h18l-2 17H25z' fill='%23b87550'/%3E%3Ccircle cx='28' cy='48' r='2.5' fill='%233a2924'/%3E%3Ccircle cx='36' cy='45' r='2.5' fill='%233a2924'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{
       --ink:#2f2925;--muted:#766b63;--cream:#fbf8f3;--paper:#fffdf9;
       --pink:#e9aaa0;--pink-pale:#f6e5df;--coral:#c96f61;--green:#62775d;
       --green-pale:#e8eee4;--line:#e9dfd6;--sand:#f1e7dc;--shadow:0 18px 55px rgba(58,42,32,.09);
-      --serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',sans-serif;--display:'Manrope',sans-serif;
+      --serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;--display:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;
       --radius:24px;--max:1200px
     }
     *{box-sizing:border-box}
@@ -53,6 +50,11 @@
     .button-coral{background:var(--coral);color:white}
     .button-coral:hover{background:#ad5e52}
     .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink)}
+    .language-control select{appearance:none;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:11px 28px 11px 13px;font-size:11px;font-weight:800;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='m2 3 3 3 3-3' fill='none' stroke='%232f2925' stroke-width='1.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    html:is(:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,h3,.brand-name){letter-spacing:0}
+    html:is(:lang(zh),:lang(ja),:lang(ko)) h1{line-height:1.15}
+    .language-control select{min-width:96px}
     .hero{padding:60px 0 70px;display:grid;grid-template-columns:.94fr 1.06fr;gap:55px;align-items:center}
     .eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
     .eyebrow:before{content:"";width:24px;height:1px;background:currentColor}
@@ -180,6 +182,30 @@
     .size-pill strong{display:block;font-family:var(--display);font-size:15px;color:var(--ink);margin-top:3px}
     .modal-note{background:#f7f1e9;padding:12px;border-radius:9px;font-size:10px;color:var(--muted);line-height:1.6}
     .modal-action{margin-top:20px}
+    [hidden]{display:none!important}
+    .notice{background:var(--pink-pale);text-align:center;padding:10px 16px;font-size:12px;font-weight:700;color:#7a3f35}
+    mark.todo{background:#fff3b0;padding:0 4px;border-radius:3px;color:#5a4a00}
+    .steps{padding:72px 0;background:var(--cream)}
+    .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+    .step{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:24px}
+    .step-num{width:34px;height:34px;border-radius:50%;background:var(--pink-pale);color:var(--coral);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px}
+    .step h3{font-size:20px;margin:16px 0 8px}.step p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+    .good-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:12px;color:var(--muted)}
+    .good-list li:before{content:"✓";color:var(--green);font-weight:800;margin-right:9px}
+    .map-gate{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center;background:linear-gradient(135deg,#efe7dc,#e4eadc)}
+    .map-gate p{font-size:10px;color:var(--muted);max-width:260px;line-height:1.6;margin:0}
+    .legal-link{background:none;border:0;padding:0;color:inherit;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+    #legalDialog{width:min(640px,calc(100% - 30px))}#legalDialog .modal-inner{max-height:80vh;overflow:auto}
+    #legalBody h3{font-size:15px;margin:18px 0 4px}#legalBody p{margin:0 0 6px}
+    @media(max-width:760px){.steps-grid{grid-template-columns:1fr}}
+    .sort-select{appearance:none;border:1px solid var(--line);border-radius:999px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='m2 3 3 3 3-3' fill='none' stroke='%232f2925' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 12px center;padding:11px 30px 11px 14px;font-size:11px;font-weight:800;color:var(--ink)}
+    .hero-meta{flex-wrap:wrap}
+    .mobile-bar{display:none}
+    @media(max-width:760px){
+      .mobile-bar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,248,243,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+      .mobile-bar .button{flex:1}
+      body{padding-bottom:70px}.back-top{bottom:84px}
+    }
     @media(max-width:980px){
       .nav-links{gap:17px}.hero{gap:32px}.hero-photo{height:465px}
       .menu-grid{grid-template-columns:repeat(2,1fr)}.feature{gap:35px}
@@ -217,9 +243,11 @@
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
   </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Boba & Chill","servesCuisine":"Bubble tea","telephone":"+436602233184","address":{"@type":"PostalAddress","streetAddress":"Rudolfskai 4","postalCode":"5020","addressLocality":"Salzburg","addressCountry":"AT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"19:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Friday","Saturday","Sunday"],"opens":"11:00","closes":"21:00"}],"availableLanguage":["en","de","fr","it","es","nl","zh","ja","ko"]}</script>
 </head>
 <body>
   <div class="announcement">A little bubble tea break in Salzburg <span aria-hidden="true">·</span> <a href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online</a></div>
+  <div class="notice" id="notice" role="status" hidden></div>
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="Boba and Chill home">
@@ -229,10 +257,16 @@
         <span class="brand-name">boba & chill<span>.</span></span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a>
+        <a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a>
       </nav>
       <div class="nav-actions">
         <a class="button button-dark" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online <span aria-hidden="true">↗</span></a>
+        <label class="language-control">
+          <span class="sr-only">Choose language</span>
+          <select id="languageSelect" aria-label="Language / Sprache / 语言">
+            <option value="en" selected>English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="es">Español</option><option value="nl">Nederlands</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
+          </select>
+        </label>
         <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navLinks">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
@@ -249,17 +283,15 @@
         <div class="hero-buttons">
           <a class="button button-dark" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a>
           <a class="button button-light" href="#visit">Find the shop</a>
-          <a class="button button-coral" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a>
         </div>
         <div class="hero-meta">
           <span class="meta-rating"><span class="stars" aria-label="5 stars">★★★★★</span><strong>4.5 / 5</strong></span>
-          <span>Google listing · 588 reviews*</span>
+          <span class="open-state" id="heroOpen"></span><span>Google · 588 reviews</span>
         </div>
       </div>
       <div class="hero-photo">
         <img src="https://static.wixstatic.com/media/812c06_5d01b690f26247ddb75bd8344201e27e~mv2.jpg/v1/fill/w_1200%2Ch_1000%2Cal_c%2Cq_90/812c06_5d01b690f26247ddb75bd8344201e27e~mv2.jpg" alt="Boba & Chill branded bubble tea cups in pink, cream and lavender" fetchpriority="high">
-        <div class="hero-stamp" aria-hidden="true">made for<br>your little<br>break</div>
-        <div class="photo-caption">Boba & Chill · Salzburg<span>Real brand photography</span></div>
+        <div class="photo-caption">Boba & Chill · Salzburg</div>
       </div>
     </section>
 
@@ -267,10 +299,21 @@
       <div class="container trust-items">
         <div class="trust-item"><span class="trust-icon">✳</span> Milk tea & fruit tea</div>
         <div class="trust-item"><span class="trust-icon">◌</span> 400 ml & 600 ml options</div>
-        <div class="trust-item"><span class="trust-icon">⌖</span> Salzburg city centre</div>
-        <div class="trust-item"><span class="trust-icon">↗</span> Online ordering available</div>
+        <div class="trust-item"><span class="trust-icon">⌖</span> In Salzburg’s Old Town</div>
       </div>
     </div>
+
+    <section class="steps" aria-labelledby="hwT">
+      <div class="container">
+        <div class="section-kicker" data-t="hwK">How it works</div>
+        <h2 class="section-title" id="hwT" data-t="hwT">Your bubble tea in three steps.</h2>
+        <div class="steps-grid">
+          <div class="step"><span class="step-num">1</span><h3 data-t="s1t"></h3><p data-t="s1d"></p></div>
+          <div class="step"><span class="step-num">2</span><h3 data-t="s2t"></h3><p data-t="s2d"></p></div>
+          <div class="step"><span class="step-num">3</span><h3 data-t="s3t"></h3><p data-t="s3d"></p></div>
+        </div>
+      </div>
+    </section>
 
     <section class="menu-section" id="menu">
       <div class="container">
@@ -285,6 +328,7 @@
             <button class="tab" data-category="Fruit Teas" aria-pressed="false">Fruit teas</button>
             <button class="tab" data-category="Snacks" aria-pressed="false">Snacks</button>
           </div>
+          <select class="sort-select" id="menuSort"><option value="def" data-t="sDef"></option><option value="low" data-t="sLow"></option><option value="high" data-t="sHigh"></option></select>
           <label class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
             <input class="search-input" id="menuSearch" type="search" placeholder="Search the menu…" aria-label="Search menu">
@@ -293,7 +337,7 @@
         <p class="menu-status" id="menuStatus" aria-live="polite">Loading menu…</p>
         <div class="menu-grid" id="menuGrid"></div>
         <div class="menu-footnote">
-          <div><strong>About sizes & toppings</strong><br>Where listed, drinks are available in 0.4 l and/or 0.6 l. The ordering menu lists Milk Teas, Fruit Teas and Snacks; the two Blue Sky special drinks appear within its Milk Teas section. Milk Teas and Fruit Teas are described as served with a topping of choice. The complete topping selection and any further customisations are not published in the menu data i could verify.</div>
+          <div><strong>About sizes & toppings</strong><br>Where listed, drinks are available in 0.4 l and/or 0.6 l. The ordering menu lists Milk Teas, Fruit Teas and Snacks; the two Blue Sky special drinks appear within its Milk Teas section. Milk Teas and Fruit Teas are described as served with a topping of choice. The complete topping selection and any further customisations are not published in the menu data we could verify.</div>
           <a class="button button-dark menu-order" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Full ordering menu ↗</a>
         </div>
       </div>
@@ -311,10 +355,6 @@
           <h2>Made for a pause in the city.</h2>
           <p>Boba & Chill is a Salzburg bubble tea shop with milk teas, fruit teas and Asian snack options. Its own brand website describes freshly brewed tea, bubble toppings and reusable cups as part of its approach.</p>
           <p>Whether you’re taking a break between plans or picking up a drink to go, stop by and explore the menu for yourself.</p>
-          <div class="feature-points">
-            <div class="feature-point"><strong>Milk & fruit teas</strong><span>Two main drink categories on the current order menu.</span></div>
-            <div class="feature-point"><strong>Choose your size</strong><span>Many drinks are listed in 400 ml and 600 ml.</span></div>
-          </div>
           <a class="button button-light" href="https://www.bubbleteasalzburg.at/" target="_blank" rel="noopener">Visit the brand website ↗</a>
         </div>
       </div>
@@ -335,7 +375,7 @@
             <article class="review-card">
               <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
               <blockquote>“Great Boba. My son & I both enjoyed the Brown Sugar and Salted Caramel Milk Teas and the Brown Sugar Tapioca Boba had a nice, rich flavor to them.”</blockquote>
-              <div class="review-meta"><strong>Stephen Hartswick</strong><span>Google · 5/5 · review supplied in brief</span></div>
+              <div class="review-meta"><strong>Stephen Hartswick</strong><span>Google · 5/5</span></div>
             </article>
             <article class="review-card">
               <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
@@ -356,7 +396,7 @@
         <div class="visit-grid">
           <div class="map-panel">
             <div class="map-label">Boba & Chill <span>Rudolfskai 4 · Salzburg</span></div>
-            <iframe title="Interactive Google Map showing Boba & Chill at Rudolfskai 4, Salzburg" src="https://www.google.com/maps?q=Boba%20and%20Chill%2C%20Rudolfskai%204%2C%205020%20Salzburg%2C%20Austria&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="map-gate" id="mapGate"><button class="button button-dark" id="mapLoad" data-t="mapBtn">Load interactive map</button><p data-t="mapNote"></p></div>
           </div>
           <div class="visit-info">
             <div class="info-card">
@@ -366,7 +406,6 @@
               <div class="visit-buttons">
                 <a class="button button-dark" href="https://www.google.com/maps/dir/?api=1&destination=Rudolfskai%204%2C%205020%20Salzburg%2C%20Austria" target="_blank" rel="noopener">Get directions ↗</a>
                 <a class="button button-light" href="https://www.google.com/maps/search/?api=1&query=Boba+and+Chill+Rudolfskai+4+Salzburg" target="_blank" rel="noopener">Open in Maps ↗</a>
-                <a class="button button-light" href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a>
               </div>
             </div>
             <div class="info-card">
@@ -384,7 +423,7 @@
               </table>
               <p class="hours-note" id="hoursNote">Regular hours from the current business listing. Other brand and directory pages publish different schedules. Public holidays and temporary changes may differ; confirm before travelling.</p>
             </div>
-            <div class="address-caveat"><strong>Address note:</strong> The local business listing and supplied details show Rudolfskai 4. The shop’s linked ordering and brand pages still display Rudolfskai 2. Please confirm the exact entrance with the business before publishing this as its official address.</div>
+            <div class="info-card" id="goodCard" hidden><h3 data-t="gk">Good to know</h3><ul class="good-list" id="goodList"></ul></div>
             <div class="info-card">
               <h3>Follow along</h3>
               <div class="social-row">
@@ -403,12 +442,14 @@
     <div class="container">
       <div class="footer-main">
         <div><div class="footer-brand">boba & chill<span>.</span></div><p>Bubble tea and Asian snacks in Salzburg. Explore the menu, check the hours and plan your visit.</p></div>
-        <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><a href="https://www.lieferando.at/speisekarte/boba-chill" target="_blank" rel="noopener">Order online ↗</a></div>
+        <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#reviews">Reviews</a><a href="#visit">Find us</a><button class="legal-link" data-legal="imp">Impressum</button><button class="legal-link" data-legal="dp">Datenschutz</button></div>
       </div>
       <div class="footer-bottom"><span>© <span id="year"></span> Boba & Chill Salzburg</span><span>Menu and prices are transcribed from the online ordering menu and may change.</span></div>
     </div>
   </footer>
 
+  <dialog id="legalDialog" aria-labelledby="legalTitle"><div class="modal-inner"><button class="modal-close" id="legalClose" aria-label="Close">×</button><h2 id="legalTitle"></h2><div id="legalBody"></div></div></dialog>
+  <div class="mobile-bar"><a class="button button-dark" id="barDir" data-t="vDir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Rudolfskai%204%2C%205020%20Salzburg%2C%20Austria">Directions</a><a class="button button-light" data-t="vCall" href="tel:+436602233184">Call</a></div>
   <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
   <dialog id="productDialog" aria-labelledby="dialogTitle">
     <div class="modal-inner">
@@ -423,124 +464,209 @@
   </dialog>
 
   <script>
-    // Menu data transcribed from the shop's public online ordering page.
-    // Product details not published by the shop are intentionally left unspecified.
-    const menuItems = [
-      {name:"Taro Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",6.20],["0.6 l",7.60]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["taro","milk","topping"]},
-      {name:"Thai Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",6.20],["0.6 l",7.50]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["thai","milk","topping"]},
-      {name:"Matcha Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["matcha","milk","topping"]},
-      {name:"Milk Brown Sugar",category:"Milk Teas",sizes:[["0.4 l",6.50],["0.6 l",7.50]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["brown sugar","milk","topping"],deal:true},
-      {name:"Brown Sugar Tapioka Latte",category:"Milk Teas",sizes:[["0.4 l",6.50],["0.6 l",7.50]],description:"The menu specifically lists tapioca for this drink.",tags:["brown sugar","tapioca","latte"]},
-      {name:"Oreo Bubble Milk",category:"Milk Teas",sizes:[["0.4 l",7.10],["0.6 l",8.10]],description:"Milk tea with a topping of your choice, as listed on the online menu.",tags:["oreo","milk","topping"]},
-      {name:"Salted Caramel",category:"Milk Teas",sizes:[["0.4 l",7.00],["0.6 l",7.90]],description:"Listed under Milk Teas. A more detailed ingredient description is not published in the menu.",tags:["salted caramel","milk"]},
-      {name:"Special Strawberry Blue Sky",category:"Milk Teas",special:true,sizes:[["Size not listed",8.50]],description:"A special drink listed at €8.50. The online ordering menu does not show a size or further ingredient details.",tags:["strawberry","special"]},
-      {name:"Special Mango Blue Sky",category:"Milk Teas",special:true,sizes:[["Size not listed",8.50]],description:"A special drink listed at €8.50. The online ordering menu does not show a size or further ingredient details.",tags:["mango","special"]},
-      {name:"First Kiss",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as strawberry, served with a fruit topping of your choice.",tags:["strawberry","fruit tea","topping"]},
-      {name:"Melon Pop",category:"Fruit Teas",sizes:[["0.4 l",6.90],["0.6 l",7.40]],description:"The menu describes this fruit tea as watermelon, served with a fruit topping of your choice.",tags:["watermelon","fruit tea","topping"]},
-      {name:"Beauty Rose",category:"Fruit Teas",sizes:[["0.4 l",6.90],["0.6 l",7.40]],description:"The menu describes this fruit tea as rose petals, served with a fruit topping of your choice.",tags:["rose","rose petals","fruit tea","topping"]},
-      {name:"Mango Dream",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as mango, served with a fruit topping of your choice.",tags:["mango","fruit tea","topping"],deal:true},
-      {name:"Wild Blueberry",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as blueberry, served with a fruit topping of your choice.",tags:["blueberry","fruit tea","topping"]},
-      {name:"Infinity Passion",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as passion fruit / maracuja, served with a fruit topping of your choice.",tags:["passion fruit","maracuja","fruit tea","topping"]},
-      {name:"Refreshing Orange",category:"Fruit Teas",sizes:[["0.4 l",6.10],["0.6 l",6.70]],description:"The menu describes this fruit tea as orange, served with a fruit topping of your choice.",tags:["orange","fruit tea","topping"]},
-      {name:"Cherryberry",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"The menu describes this fruit tea as cherry, served with a fruit topping of your choice.",tags:["cherry","fruit tea","topping"]},
-      {name:"Fruit Bomb",category:"Fruit Teas",sizes:[["0.4 l",6.10],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed flavour and ingredient information is not published.",tags:["fruit tea"],deal:true},
-      {name:"Peaches Tea",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed flavour and ingredient information is not published.",tags:["peach","fruit tea"]},
-      {name:"Sweet Honeydew",category:"Fruit Teas",sizes:[["0.4 l",5.90]],description:"Listed in the Fruit Teas category. Only the 0.4 l size was present in the official ordering menu snapshot used for this page.",tags:["honeydew","fruit tea"]},
-      {name:"Sour Green Apple",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed ingredient information is not published.",tags:["green apple","apple","fruit tea"]},
-      {name:"Magic Lychee",category:"Fruit Teas",sizes:[["0.4 l",6.50],["0.6 l",7.10]],description:"Listed in the Fruit Teas category. More detailed ingredient information is not published.",tags:["lychee","fruit tea"]},
-      {name:"Buldak Cheese Cup",category:"Snacks",sizes:[["1 item",4.70]],description:"A spicy cheese cup snack, as described in the online ordering menu.",tags:["buldak","cheese","spicy","snack"]}
-    ];
+// ===== SETTINGS: edit this block, nothing else needs touching =====
+const CONFIG={
+  reviews:{rating:4.5,count:588},
+  hours:{0:["11:00","21:00"],1:["11:00","19:30"],2:["11:00","19:30"],3:["11:00","19:30"],4:["11:00","19:30"],5:["11:00","21:00"],6:["11:00","21:00"]},
+  // Holiday / special notice shown under the top bar. Leave text empty to hide. until = "YYYY-MM-DD" (optional).
+  banner:{text:{en:"",de:""},until:""},
+  // Set to true only for what is really offered: these appear under "Good to know".
+  info:{card:false,cash:false,plant:false,seat:false,eng:false,take:false},
+  // Where every "Order online" button goes (their most-used service).
+  orderName:"Lieferando",orderUrl:"https://www.lieferando.at/speisekarte/boba-chill",
+  // Needed for the Impressum and privacy policy. Empty fields are highlighted yellow on the page.
+  legal:{name:"",owner:"",street:"Rudolfskai 4",zip:"5020 Salzburg",email:"",phone:"+43 660 2233184",uid:"",fn:"",host:""}
+};
 
-    const grid=document.getElementById("menuGrid");
-    const status=document.getElementById("menuStatus");
-    const search=document.getElementById("menuSearch");
-    let activeCategory="all";
-    const money=n=>new Intl.NumberFormat("en-AT",{style:"currency",currency:"EUR"}).format(n);
-    const minPrice=item=>Math.min(...item.sizes.map(s=>s[1]));
-    const priceText=item=>{
-      if(item.sizes.length===1)return money(item.sizes[0][1]);
-      return `${money(minPrice(item))} – ${money(Math.max(...item.sizes.map(s=>s[1])))}`;
-    };
-    function renderMenu(){
-      const term=search.value.trim().toLowerCase();
-      const shown=menuItems.filter(item=>{
-        const categoryMatch=activeCategory==="all"||item.category===activeCategory;
-        const haystack=[item.name,item.category,item.description,...item.tags].join(" ").toLowerCase();
-        return categoryMatch&&haystack.includes(term);
-      });
-      status.textContent=`${shown.length} ${shown.length===1?"item":"items"} shown · Prices from the online ordering menu`;
-      if(!shown.length){grid.innerHTML='<div class="menu-empty">No menu items match that search. Try another name or category.</div>';return;}
-      grid.innerHTML=shown.map((item)=>{
-        const idx=menuItems.indexOf(item);
-        const sizes=item.sizes.map(s=>s[0]).filter(s=>s!=="Size not listed").join(" / ")||"Size not listed";
-        return `<article class="menu-card">
-          <div class="menu-card-top"><span class="menu-category">${item.category}${item.special?' · Special':item.deal?' · Online deal section':''}</span><span class="menu-price">${priceText(item)}</span></div>
-          <h3>${item.name}</h3>
-          <p class="menu-desc">${item.description}</p>
-          <div class="menu-card-bottom"><span class="size-label">${sizes}</span><button class="details-link" data-details="${idx}" aria-label="View details for ${item.name}">Details +</button></div>
-        </article>`;
-      }).join("");
-      grid.querySelectorAll("[data-details]").forEach(btn=>btn.addEventListener("click",()=>openDetails(Number(btn.dataset.details))));
-    }
-    document.getElementById("menuTabs").addEventListener("click",e=>{
-      const btn=e.target.closest("[data-category]");if(!btn)return;
-      activeCategory=btn.dataset.category;
-      document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-pressed",String(t===btn)));
-      renderMenu();
-    });
-    search.addEventListener("input",renderMenu);
-    const dialog=document.getElementById("productDialog");
-    function openDetails(index){
-      const item=menuItems[index];
-      document.getElementById("dialogCategory").textContent=item.category;
-      document.getElementById("dialogTitle").textContent=item.name;
-      document.getElementById("dialogDescription").textContent=item.description;
-      document.getElementById("dialogSizes").innerHTML=item.sizes.map(s=>`<div class="size-pill">${s[0]}<strong>${money(s[1])}</strong></div>`).join("");
-      document.getElementById("dialogNote").textContent="The published menu does not provide a complete ingredient list, allergen details or a full list of topping choices. Please check directly with the shop if you need this information.";
-      dialog.showModal();
-    }
-    document.getElementById("dialogClose").addEventListener("click",()=>dialog.close());
-    dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close();});
+const K="ann ord nMenu nStory nRev nVisit eyebrow h1 hcopy bMenu bShop rate t1 t2 t3 mK mT mI tAll tMilk tFruit tSnack ph st empty foot full det sz spec dMilk dTap dSc dSp dF dSn dNote dOrd sK sT sP1 sP2 site rK rT rI rS rN rB trDE vK vT vI vShop vAddr vCall vDir vMap hT oOpen oClosed hN1 hN2 hN3 fol web fT fN".split(" ");
+const RAW={
+en:["A little bubble tea break in Salzburg","Order online ↗","Menu","Our story","Reviews","Find us","Bubble tea in the heart of Salzburg","A little sip.<br>A little <em>happy.</em>","Take a pause from the day and find your kind of bubble tea. From creamy milk teas to bright fruit flavours, there’s something to explore at Boba & Chill.","Explore the menu ↓","Find the shop","Google · 588 reviews","Milk tea & fruit tea","400 ml & 600 ml sizes","In Salzburg’s Old Town","The menu","Find your next favourite.","Drinks and snacks from the shop’s online ordering menu. Prices in euros.","All items","Milk teas","Fruit teas","Snacks","Search the menu…","Showing {n} items","No matches. Try another name or category.","<strong>Sizes & toppings</strong><br>Where listed, drinks come in 0.4 l and/or 0.6 l. Milk and fruit teas are served with a topping of your choice. A full topping list and allergen details aren’t published online, so please ask in the shop.","Full ordering menu ↗","Details +","Size not listed","Special","Milk tea with a topping of your choice.","Brown sugar tapioca latte.","Salted caramel milk tea.","House special. Size and ingredients aren’t listed online.","Fruit tea · {f}, with a fruit topping of your choice.","Spicy cheese cup snack.","The shop doesn’t publish a full ingredient or allergen list. Please ask in the shop if you need details.","Order through Lieferando ↗","A local bubble tea stop","Made for a pause in the city.","Boba & Chill is a Salzburg bubble tea shop serving milk teas, fruit teas and Asian snacks. Its brand site mentions freshly brewed tea, bubble toppings and reusable cups.","Between sights or on your way to the next one, pick up a drink to go and take a little break.","Visit the brand website ↗","Customer notes","Good words from guests.","Two review highlights. Ratings change, so check the source for the latest.","Google listing snapshot","588 reviews at the time of writing. A static snapshot, not a live feed.","Read Google reviews ↗","translated from German","Come find us","Your next stop in Salzburg.","Zoom, pan or open directions in Google Maps to plan your visit.","Visit the shop","Address","Call","Get directions ↗","Open in Maps ↗","Opening hours","Open now","Closed","Today: {a}–{b} (Salzburg time). Holidays and temporary changes may differ.","Opens today at {a} (Salzburg time). Holidays and temporary changes may differ.","Next opening: {d} at {a} (Salzburg time). Holidays and temporary changes may differ.","Follow along","Official website ↗","Bubble tea and Asian snacks in Salzburg. Explore the menu, check the hours and plan your visit.","Menu and prices are transcribed from the online ordering menu and may change."],
+de:["Eine kleine Bubble-Tea-Pause in Salzburg","Online bestellen ↗","Menü","Über uns","Bewertungen","Anfahrt","Bubble Tea im Herzen von Salzburg","Ein kleiner Schluck.<br>Ein kleines <em>Glück.</em>","Gönn dir eine Pause vom Alltag und finde deinen Bubble Tea. Von cremigen Milchtees bis zu fruchtigen Sorten gibt es bei Boba & Chill einiges zu entdecken.","Menü entdecken ↓","Shop finden","Google · 588 Bewertungen","Milchtee & Fruchttee","Größen 400 ml & 600 ml","In der Salzburger Altstadt","Die Karte","Finde deinen neuen Liebling.","Getränke und Snacks aus der Online-Speisekarte des Shops. Preise in Euro.","Alle","Milchtees","Fruchttees","Snacks","Karte durchsuchen…","{n} Artikel angezeigt","Keine Treffer. Probiere einen anderen Namen oder eine andere Kategorie.","<strong>Größen & Toppings</strong><br>Wo angegeben, gibt es die Getränke mit 0,4 l und/oder 0,6 l. Milch- und Fruchttees werden mit einem Topping deiner Wahl serviert. Eine vollständige Topping-Liste und Allergeninfos werden online nicht veröffentlicht – bitte frag im Shop nach.","Komplette Speisekarte ↗","Details +","Größe nicht angegeben","Spezial","Milchtee mit einem Topping deiner Wahl.","Brown-Sugar-Tapioka-Latte.","Milchtee mit Salzkaramell.","Hausspezialität. Größe und Zutaten sind online nicht angegeben.","Fruchttee · {f}, mit einem Frucht-Topping deiner Wahl.","Scharfer Käse-Snack im Becher.","Der Shop veröffentlicht keine vollständige Zutaten- oder Allergenliste. Bitte frag im Shop nach, wenn du Details brauchst.","Über Lieferando bestellen ↗","Dein Bubble-Tea-Stopp","Gemacht für eine Pause in der Stadt.","Boba & Chill ist ein Bubble-Tea-Shop in Salzburg mit Milchtees, Fruchttees und asiatischen Snacks. Die Marke nennt frisch gebrühten Tee, Bubble-Toppings und Mehrwegbecher.","Zwischen zwei Sehenswürdigkeiten: Hol dir ein Getränk to go und mach eine kleine Pause.","Zur Website der Marke ↗","Kundenstimmen","Nette Worte von Gästen.","Zwei Bewertungen im Überblick. Bewertungen ändern sich – aktuelle Werte findest du beim Anbieter.","Google-Eintrag, Momentaufnahme","588 Bewertungen zum Zeitpunkt der Erstellung. Eine statische Momentaufnahme, kein Live-Feed.","Google-Bewertungen lesen ↗","aus dem Deutschen übersetzt","Besuch uns","Dein nächster Stopp in Salzburg.","Zoome, verschiebe die Karte oder öffne die Route in Google Maps.","Im Shop vorbeischauen","Adresse","Anrufen","Route planen ↗","In Maps öffnen ↗","Öffnungszeiten","Geöffnet","Geschlossen","Heute: {a}–{b} Uhr (Salzburger Zeit). Feiertage und kurzfristige Änderungen können abweichen.","Öffnet heute um {a} Uhr (Salzburger Zeit). Feiertage und kurzfristige Änderungen können abweichen.","Nächste Öffnung: {d}, {a} Uhr (Salzburger Zeit). Feiertage und kurzfristige Änderungen können abweichen.","Folge uns","Offizielle Website ↗","Bubble Tea und asiatische Snacks in Salzburg. Entdecke die Karte, prüfe die Öffnungszeiten und plane deinen Besuch.","Karte und Preise stammen aus der Online-Speisekarte und können sich ändern."],
+fr:["Une petite pause bubble tea à Salzbourg","Commander en ligne ↗","Carte","Notre histoire","Avis","Nous trouver","Du bubble tea au cœur de Salzbourg","Une petite gorgée.<br>Un petit <em>bonheur.</em>","Faites une pause dans votre journée et trouvez votre bubble tea. Des thés au lait crémeux aux saveurs fruitées, il y a de quoi explorer chez Boba & Chill.","Découvrir la carte ↓","Trouver la boutique","Google · 588 avis","Thé au lait & thé aux fruits","Tailles 400 ml & 600 ml","Dans la vieille ville de Salzbourg","La carte","Trouvez votre nouveau coup de cœur.","Boissons et snacks de la carte de commande en ligne de la boutique. Prix en euros.","Tout","Thés au lait","Thés aux fruits","Snacks","Rechercher dans la carte…","{n} articles affichés","Aucun résultat. Essayez un autre nom ou une autre catégorie.","<strong>Tailles & toppings</strong><br>Lorsqu’elles sont indiquées, les boissons existent en 0,4 l et/ou 0,6 l. Les thés au lait et aux fruits sont servis avec un topping au choix. La liste complète des toppings et les allergènes ne sont pas publiés en ligne : demandez en boutique.","Carte de commande complète ↗","Détails +","Taille non indiquée","Spécial","Thé au lait avec un topping au choix.","Latte au sucre brun avec perles de tapioca.","Thé au lait au caramel salé.","Spécialité maison. Taille et ingrédients non indiqués en ligne.","Thé aux fruits · {f}, avec un topping fruité au choix.","Snack au fromage épicé en gobelet.","La boutique ne publie pas de liste complète des ingrédients ni des allergènes. Demandez en boutique si vous avez besoin de précisions.","Commander via Lieferando ↗","Une halte bubble tea locale","Pensé pour une pause en ville.","Boba & Chill est une boutique de bubble tea à Salzbourg proposant thés au lait, thés aux fruits et snacks asiatiques. Son site mentionne du thé fraîchement infusé, des toppings et des gobelets réutilisables.","Entre deux visites, prenez une boisson à emporter et faites une petite pause.","Visiter le site de la marque ↗","Avis clients","De bons mots de nos clients.","Deux avis marquants. Les notes évoluent : consultez la source pour les chiffres à jour.","Aperçu de la fiche Google","588 avis au moment de la rédaction. Un aperçu figé, pas un flux en direct.","Lire les avis Google ↗","traduit de l’allemand","Venez nous voir","Votre prochaine étape à Salzbourg.","Zoomez, déplacez la carte ou ouvrez l’itinéraire dans Google Maps.","Passer à la boutique","Adresse","Appeler","Itinéraire ↗","Ouvrir dans Maps ↗","Horaires d’ouverture","Ouvert","Fermé","Aujourd’hui : {a}–{b} (heure de Salzbourg). Jours fériés et changements ponctuels possibles.","Ouvre aujourd’hui à {a} (heure de Salzbourg). Jours fériés et changements ponctuels possibles.","Prochaine ouverture : {d} à {a} (heure de Salzbourg). Jours fériés et changements ponctuels possibles.","Suivez-nous","Site officiel ↗","Bubble tea et snacks asiatiques à Salzbourg. Découvrez la carte, consultez les horaires et préparez votre visite.","La carte et les prix sont transcrits depuis la carte de commande en ligne et peuvent changer."],
+it:["Una piccola pausa bubble tea a Salisburgo","Ordina online ↗","Menu","La nostra storia","Recensioni","Dove siamo","Bubble tea nel cuore di Salisburgo","Un piccolo sorso.<br>Una piccola <em>gioia.</em>","Prenditi una pausa dalla giornata e trova il tuo bubble tea. Dai cremosi tè al latte ai vivaci gusti di frutta, da Boba & Chill c’è molto da scoprire.","Scopri il menu ↓","Trova il negozio","Google · 588 recensioni","Tè al latte e tè alla frutta","Formati da 400 ml e 600 ml","Nel centro storico di Salisburgo","Il menu","Trova il tuo nuovo preferito.","Bevande e snack dal menu di ordinazione online del negozio. Prezzi in euro.","Tutti","Tè al latte","Tè alla frutta","Snack","Cerca nel menu…","{n} articoli mostrati","Nessun risultato. Prova un altro nome o un’altra categoria.","<strong>Formati e topping</strong><br>Dove indicato, le bevande sono disponibili da 0,4 l e/o 0,6 l. I tè al latte e alla frutta sono serviti con un topping a scelta. L’elenco completo dei topping e gli allergeni non sono pubblicati online: chiedi in negozio.","Menu di ordinazione completo ↗","Dettagli +","Formato non indicato","Speciale","Tè al latte con un topping a scelta.","Latte allo zucchero di canna con perle di tapioca.","Tè al latte al caramello salato.","Specialità della casa. Formato e ingredienti non indicati online.","Tè alla frutta · {f}, con un topping alla frutta a scelta.","Snack piccante al formaggio in vasetto.","Il negozio non pubblica un elenco completo di ingredienti o allergeni. Chiedi in negozio se ti servono dettagli.","Ordina tramite Lieferando ↗","Una tappa locale per il bubble tea","Pensato per una pausa in città.","Boba & Chill è un negozio di bubble tea a Salisburgo con tè al latte, tè alla frutta e snack asiatici. Il sito del marchio parla di tè appena preparato, topping e bicchieri riutilizzabili.","Tra una visita e l’altra, prendi una bevanda da asporto e fai una piccola pausa.","Visita il sito del marchio ↗","Dicono di noi","Belle parole dai clienti.","Due recensioni in evidenza. I voti cambiano: controlla la fonte per i dati aggiornati.","Istantanea della scheda Google","588 recensioni al momento della stesura. Un’istantanea statica, non un feed in tempo reale.","Leggi le recensioni su Google ↗","tradotto dal tedesco","Vieni a trovarci","La tua prossima tappa a Salisburgo.","Ingrandisci, sposta la mappa o apri le indicazioni in Google Maps.","Vieni in negozio","Indirizzo","Chiama","Indicazioni ↗","Apri in Maps ↗","Orari di apertura","Aperto","Chiuso","Oggi: {a}–{b} (ora di Salisburgo). Festivi e modifiche temporanee possono variare.","Apre oggi alle {a} (ora di Salisburgo). Festivi e modifiche temporanee possono variare.","Prossima apertura: {d} alle {a} (ora di Salisburgo). Festivi e modifiche temporanee possono variare.","Seguici","Sito ufficiale ↗","Bubble tea e snack asiatici a Salisburgo. Scopri il menu, controlla gli orari e pianifica la visita.","Menu e prezzi sono trascritti dal menu di ordinazione online e possono cambiare."],
+es:["Una pequeña pausa de bubble tea en Salzburgo","Pedir online ↗","Carta","Nuestra historia","Opiniones","Cómo llegar","Bubble tea en el corazón de Salzburgo","Un pequeño sorbo.<br>Un pequeño <em>placer.</em>","Haz una pausa en el día y encuentra tu bubble tea. De cremosos tés con leche a sabores frutales, en Boba & Chill hay mucho por descubrir.","Ver la carta ↓","Encontrar la tienda","Google · 588 opiniones","Té con leche y té de frutas","Tamaños de 400 ml y 600 ml","En el casco antiguo de Salzburgo","La carta","Encuentra tu nuevo favorito.","Bebidas y snacks de la carta de pedidos online de la tienda. Precios en euros.","Todo","Tés con leche","Tés de frutas","Snacks","Buscar en la carta…","{n} artículos mostrados","Sin resultados. Prueba con otro nombre o categoría.","<strong>Tamaños y toppings</strong><br>Cuando se indica, las bebidas están disponibles en 0,4 l y/o 0,6 l. Los tés con leche y de frutas se sirven con un topping a elegir. La lista completa de toppings y los alérgenos no se publican online: pregunta en la tienda.","Carta de pedidos completa ↗","Detalles +","Tamaño no indicado","Especial","Té con leche con un topping a elegir.","Latte de azúcar moreno con perlas de tapioca.","Té con leche de caramelo salado.","Especialidad de la casa. Tamaño e ingredientes no indicados online.","Té de frutas · {f}, con un topping de fruta a elegir.","Snack picante de queso en vaso.","La tienda no publica una lista completa de ingredientes ni de alérgenos. Pregunta en la tienda si necesitas detalles.","Pedir en Lieferando ↗","Una parada local de bubble tea","Pensado para una pausa en la ciudad.","Boba & Chill es una tienda de bubble tea en Salzburgo con tés con leche, tés de frutas y snacks asiáticos. Su web de marca menciona té recién preparado, toppings y vasos reutilizables.","Entre una visita y otra, llévate una bebida para llevar y haz una pequeña pausa.","Visitar la web de la marca ↗","Opiniones de clientes","Buenas palabras de los clientes.","Dos opiniones destacadas. Las valoraciones cambian: consulta la fuente para los datos más recientes.","Resumen de la ficha de Google","588 opiniones en el momento de redactar. Una instantánea estática, no una fuente en vivo.","Leer opiniones en Google ↗","traducido del alemán","Ven a vernos","Tu próxima parada en Salzburgo.","Haz zoom, mueve el mapa o abre la ruta en Google Maps.","Visita la tienda","Dirección","Llamar","Cómo llegar ↗","Abrir en Maps ↗","Horario","Abierto","Cerrado","Hoy: {a}–{b} (hora de Salzburgo). Festivos y cambios puntuales pueden variar.","Abre hoy a las {a} (hora de Salzburgo). Festivos y cambios puntuales pueden variar.","Próxima apertura: {d} a las {a} (hora de Salzburgo). Festivos y cambios puntuales pueden variar.","Síguenos","Web oficial ↗","Bubble tea y snacks asiáticos en Salzburgo. Explora la carta, consulta el horario y planifica tu visita.","La carta y los precios se han transcrito de la carta de pedidos online y pueden cambiar."],
+nl:["Een kleine bubble tea-pauze in Salzburg","Online bestellen ↗","Menu","Ons verhaal","Reviews","Zo vind je ons","Bubble tea in het hart van Salzburg","Een kleine slok.<br>Een klein <em>geluk.</em>","Neem een pauze van de dag en ontdek jouw bubble tea. Van romige melkthee tot frisse fruitsmaken: bij Boba & Chill valt er genoeg te ontdekken.","Bekijk het menu ↓","Vind de winkel","Google · 588 reviews","Melkthee & fruitthee","Formaten 400 ml & 600 ml","In de oude binnenstad van Salzburg","Het menu","Vind jouw nieuwe favoriet.","Dranken en snacks uit het online bestelmenu van de winkel. Prijzen in euro.","Alles","Melkthee","Fruitthee","Snacks","Zoek in het menu…","{n} items getoond","Geen resultaten. Probeer een andere naam of categorie.","<strong>Formaten & toppings</strong><br>Waar vermeld, zijn de dranken verkrijgbaar in 0,4 l en/of 0,6 l. Melk- en fruitthee wordt geserveerd met een topping naar keuze. Een volledige toppinglijst en allergeneninfo worden niet online gepubliceerd: vraag het in de winkel.","Volledig bestelmenu ↗","Details +","Formaat niet vermeld","Special","Melkthee met een topping naar keuze.","Bruine suiker-tapiocalatte.","Melkthee met zoute karamel.","Huisspecialiteit. Formaat en ingrediënten staan niet online vermeld.","Fruitthee · {f}, met een fruittopping naar keuze.","Pittige kaassnack in een beker.","De winkel publiceert geen volledige ingrediënten- of allergenenlijst. Vraag het in de winkel als je details nodig hebt.","Bestel via Lieferando ↗","Een lokale bubble tea-stop","Gemaakt voor een pauze in de stad.","Boba & Chill is een bubble teawinkel in Salzburg met melkthee, fruitthee en Aziatische snacks. Op de merksite staan vers gezette thee, bubble toppings en herbruikbare bekers.","Tussen twee bezienswaardigheden door: pak een drankje to go en neem even pauze.","Naar de website van het merk ↗","Klantreacties","Mooie woorden van gasten.","Twee uitgelichte reviews. Beoordelingen veranderen, check de bron voor de laatste stand.","Momentopname Google-vermelding","588 reviews op het moment van schrijven. Een statische momentopname, geen livefeed.","Lees Google-reviews ↗","vertaald uit het Duits","Kom langs","Je volgende stop in Salzburg.","Zoom in, verschuif de kaart of open de route in Google Maps.","Bezoek de winkel","Adres","Bellen","Route plannen ↗","Openen in Maps ↗","Openingstijden","Open","Gesloten","Vandaag: {a}–{b} (Salzburgse tijd). Feestdagen en tijdelijke wijzigingen kunnen afwijken.","Opent vandaag om {a} (Salzburgse tijd). Feestdagen en tijdelijke wijzigingen kunnen afwijken.","Volgende opening: {d} om {a} (Salzburgse tijd). Feestdagen en tijdelijke wijzigingen kunnen afwijken.","Volg ons","Officiële website ↗","Bubble tea en Aziatische snacks in Salzburg. Bekijk het menu, check de openingstijden en plan je bezoek.","Menu en prijzen zijn overgenomen uit het online bestelmenu en kunnen veranderen."],
+zh:["萨尔茨堡的珍珠奶茶小憩","在线点单 ↗","菜单","品牌故事","评价","来找我们","萨尔茨堡市中心的珍珠奶茶","一小口，<br>一点<em>小确幸。</em>","从忙碌的一天中抽身片刻，找到属于你的那杯珍珠奶茶。从绵密奶茶到明亮的水果风味，Boba & Chill 总有新发现。","浏览菜单 ↓","找到门店","Google · 588 条评价","奶茶与水果茶","400 毫升和 600 毫升两种规格","位于萨尔茨堡老城","菜单","找到你的新宠。","饮品和小食来自门店的在线点单菜单，价格单位为欧元。","全部","奶茶","水果茶","小食","搜索菜单…","显示 {n} 项","没有匹配的结果，请换个名称或分类试试。","<strong>规格与配料</strong><br>标注的饮品提供 0.4 升和/或 0.6 升。奶茶和水果茶可任选一种配料。完整配料清单和过敏原信息未在网上公布，请到店咨询。","查看完整点单菜单 ↗","详情 +","未标注规格","特调","奶茶，可任选一种配料。","黑糖珍珠拿铁。","海盐焦糖奶茶。","店内特调。网上未标注规格和配料。","水果茶 · {f}，可任选一种水果配料。","辣芝士杯装小食。","门店未公布完整的配料或过敏原清单。如需详情，请到店咨询。","通过 Lieferando 点单 ↗","本地珍珠奶茶站","为城市里的小憩而生。","Boba & Chill 是萨尔茨堡的一家珍珠奶茶店，供应奶茶、水果茶和亚洲小食。其品牌网站提到现泡茶、波霸配料和可重复使用的杯子。","游览景点之间，带一杯外带饮品，给自己一点小憩时光。","访问品牌网站 ↗","顾客评价","来自客人的好评。","精选两条评价。评分会变化，请以来源页面的最新数据为准。","Google 页面快照","撰写时共 588 条评价。这是静态快照，并非实时数据。","查看 Google 评价 ↗","译自德语","欢迎光临","你在萨尔茨堡的下一站。","可缩放、拖动地图，或在 Google 地图中打开导航。","到店参观","地址","电话","导航 ↗","在地图中打开 ↗","营业时间","营业中","已打烊","今天：{a}–{b}（萨尔茨堡时间）。公共假日及临时调整可能不同。","今天 {a} 开始营业（萨尔茨堡时间）。公共假日及临时调整可能不同。","下次营业：{d} {a}（萨尔茨堡时间）。公共假日及临时调整可能不同。","关注我们","官方网站 ↗","萨尔茨堡的珍珠奶茶与亚洲小食。浏览菜单、查看营业时间，规划你的到访。","菜单和价格转录自在线点单菜单，可能会有变动。"],
+ja:["ザルツブルクでちょっとタピオカ休憩","オンライン注文 ↗","メニュー","私たちについて","口コミ","アクセス","ザルツブルクの中心でバブルティー","ひと口の<br>ちいさな<em>しあわせ。</em>","一日のなかで少しひと息。あなたにぴったりのバブルティーを見つけてください。クリーミーなミルクティーから爽やかなフルーツ系まで、Boba & Chill で楽しめます。","メニューを見る ↓","お店を探す","Google · 口コミ 588 件","ミルクティー＆フルーツティー","400 ml / 600 ml サイズ","ザルツブルク旧市街","メニュー","お気に入りを見つけよう。","お店のオンライン注文メニューのドリンクとスナックです。価格はユーロ表記。","すべて","ミルクティー","フルーツティー","スナック","メニューを検索…","{n} 件を表示","該当なし。別の名前やカテゴリでお試しください。","<strong>サイズとトッピング</strong><br>表示のあるドリンクは 0.4 l および/または 0.6 l で提供されます。ミルクティーとフルーツティーはお好みのトッピング付き。トッピングの全リストやアレルゲン情報はオンラインで公開されていませんので、店頭でお尋ねください。","注文メニュー全体を見る ↗","詳細 +","サイズ記載なし","スペシャル","お好みのトッピング付きミルクティー。","黒糖タピオカラテ。","塩キャラメルミルクティー。","店のスペシャル。サイズと材料はオンラインに記載がありません。","フルーツティー · {f}、お好みのフルーツトッピング付き。","辛いチーズのカップスナック。","お店は材料やアレルゲンの全リストを公開していません。詳細は店頭でお尋ねください。","Lieferando で注文 ↗","地元のバブルティースポット","街なかのひと休みのために。","Boba & Chill は、ミルクティー、フルーツティー、アジアのスナックが揃うザルツブルクのバブルティー店です。ブランドサイトでは、淹れたてのお茶、バブルトッピング、リユースカップが紹介されています。","観光の合間に、テイクアウトのドリンクでちょっとひと息どうぞ。","ブランドサイトへ ↗","お客様の声","ゲストからの嬉しい声。","口コミを2件ご紹介。評価は変わるため、最新情報は元のサイトでご確認ください。","Google 掲載情報のスナップショット","作成時点で口コミ 588 件。静的なスナップショットで、リアルタイムではありません。","Google の口コミを読む ↗","ドイツ語から翻訳","お越しください","ザルツブルクで次に立ち寄る場所。","拡大・移動したり、Google マップでルートを開いて計画できます。","お店のご案内","住所","電話","ルート案内 ↗","マップで開く ↗","営業時間","営業中","営業時間外","本日：{a}～{b}（ザルツブルク時間）。祝日や臨時の変更で異なる場合があります。","本日 {a} に開店（ザルツブルク時間）。祝日や臨時の変更で異なる場合があります。","次の営業：{d} {a}（ザルツブルク時間）。祝日や臨時の変更で異なる場合があります。","フォローする","公式サイト ↗","ザルツブルクのバブルティーとアジアンスナック。メニューや営業時間をチェックして、お出かけの計画を。","メニューと価格はオンライン注文メニューから転記しており、変更される場合があります。"],
+ko:["잘츠부르크에서 즐기는 버블티 한 잔의 휴식","온라인 주문 ↗","메뉴","브랜드 이야기","후기","찾아오는 길","잘츠부르크 중심의 버블티","작은 한 모금,<br>작은 <em>행복.</em>","하루 중 잠깐 쉬어가며 나만의 버블티를 찾아보세요. 크리미한 밀크티부터 상큼한 과일 맛까지, Boba & Chill에서 만나보세요.","메뉴 보기 ↓","매장 찾기","Google · 후기 588개","밀크티 & 과일티","400ml · 600ml 사이즈","잘츠부르크 구시가지","메뉴","새로운 최애를 찾아보세요.","매장 온라인 주문 메뉴의 음료와 스낵입니다. 가격은 유로 기준입니다.","전체","밀크티","과일티","스낵","메뉴 검색…","{n}개 표시 중","검색 결과가 없습니다. 다른 이름이나 카테고리로 찾아보세요.","<strong>사이즈 & 토핑</strong><br>표기된 음료는 0.4 l 및/또는 0.6 l로 제공됩니다. 밀크티와 과일티는 원하는 토핑 한 가지와 함께 제공됩니다. 전체 토핑 목록과 알레르기 정보는 온라인에 공개되어 있지 않으니 매장에 문의해 주세요.","전체 주문 메뉴 보기 ↗","자세히 +","사이즈 미표기","스페셜","원하는 토핑을 고를 수 있는 밀크티.","흑당 타피오카 라테.","솔티드 카라멜 밀크티.","매장 스페셜. 사이즈와 재료는 온라인에 표기되어 있지 않습니다.","과일티 · {f}, 원하는 과일 토핑 포함.","매운 치즈 컵 스낵.","매장은 전체 재료나 알레르기 목록을 공개하지 않습니다. 자세한 내용은 매장에 문의해 주세요.","Lieferando로 주문 ↗","동네 버블티 스팟","도시 속 잠깐의 휴식을 위해.","Boba & Chill은 밀크티, 과일티, 아시안 스낵을 판매하는 잘츠부르크의 버블티 가게입니다. 브랜드 사이트에는 갓 우린 차, 버블 토핑, 재사용 컵이 소개되어 있습니다.","관광 사이사이, 음료 한 잔을 테이크아웃하고 잠시 쉬어 가세요.","브랜드 웹사이트 방문 ↗","고객 후기","손님들의 따뜻한 한마디.","후기 두 개를 소개합니다. 평점은 바뀔 수 있으니 최신 정보는 원본에서 확인하세요.","Google 등록 정보 스냅샷","작성 시점 기준 후기 588개. 실시간이 아닌 고정된 스냅샷입니다.","Google 후기 보기 ↗","독일어에서 번역","놀러 오세요","잘츠부르크에서의 다음 정거장.","지도를 확대·이동하거나 Google 지도에서 길찾기를 열어 보세요.","매장 방문","주소","전화","길찾기 ↗","지도에서 열기 ↗","영업시간","영업 중","영업 종료","오늘: {a}–{b} (잘츠부르크 현지 시간). 공휴일 및 임시 변경 시 달라질 수 있습니다.","오늘 {a}에 오픈 (잘츠부르크 현지 시간). 공휴일 및 임시 변경 시 달라질 수 있습니다.","다음 영업: {d} {a} (잘츠부르크 현지 시간). 공휴일 및 임시 변경 시 달라질 수 있습니다.","팔로우하기","공식 웹사이트 ↗","잘츠부르크의 버블티와 아시안 스낵. 메뉴를 둘러보고 영업시간을 확인해 방문을 계획하세요.","메뉴와 가격은 온라인 주문 메뉴에서 옮겨 적은 것이며 변경될 수 있습니다."]
+};
+const T={};for(const l in RAW){T[l]=Object.fromEntries(K.map((k,i)=>[k,RAW[l][i]]));if(RAW[l].length!==K.length)console.error("i18n length mismatch",l,RAW[l].length,K.length);}
+const FL={
+en:"strawberry|watermelon|rose petals|mango|blueberry|passion fruit|orange|cherry|peach|honeydew melon|green apple|lychee",
+de:"Erdbeere|Wassermelone|Rosenblüten|Mango|Heidelbeere|Maracuja|Orange|Kirsche|Pfirsich|Honigmelone|Grüner Apfel|Litschi",
+fr:"fraise|pastèque|pétales de rose|mangue|myrtille|fruit de la passion|orange|cerise|pêche|melon miel|pomme verte|litchi",
+it:"fragola|anguria|petali di rosa|mango|mirtillo|frutto della passione|arancia|ciliegia|pesca|melone|mela verde|litchi",
+es:"fresa|sandía|pétalos de rosa|mango|arándano|maracuyá|naranja|cereza|melocotón|melón dulce|manzana verde|lichi",
+nl:"aardbei|watermeloen|rozenblaadjes|mango|bosbes|passievrucht|sinaasappel|kers|perzik|honingmeloen|groene appel|lychee",
+zh:"草莓|西瓜|玫瑰花瓣|芒果|蓝莓|百香果|橙子|樱桃|桃子|蜜瓜|青苹果|荔枝",
+ja:"いちご|すいか|バラの花びら|マンゴー|ブルーベリー|パッションフルーツ|オレンジ|さくらんぼ|桃|ハニーデュー|青りんご|ライチ",
+ko:"딸기|수박|장미 꽃잎|망고|블루베리|패션프루트|오렌지|체리|복숭아|허니듀 멜론|청사과|리치"
+};for(const l in FL)FL[l]=FL[l].split("|");
+const LOC={en:"en-AT",de:"de-AT",fr:"fr-FR",it:"it-IT",es:"es-ES",nl:"nl-NL",zh:"zh-CN",ja:"ja-JP",ko:"ko-KR"};
+const K2="hwK hwT s1t s1d s2t s2d s3t s3d gk gCard gCash gPlant gSeat gEng gTake mapBtn mapNote imp dp dir".split(" ");
+const RAW2={
+en:["How it works","Your bubble tea in three steps.","Pick a drink","Choose a creamy milk tea or a fresh fruit tea.","Choose a size","Most drinks come in 0.4 l or 0.6 l.","Add a topping","Milk and fruit teas come with a topping of your choice. Ask in the shop for today’s selection.","Good to know","Card payments accepted","Cash accepted","Plant-based milk available","Seating available","English spoken","Takeaway available","Load interactive map","Loading the map connects to Google. See Privacy.","Legal notice","Privacy","Order for pickup ↗"],
+de:["So funktioniert’s","Dein Bubble Tea in drei Schritten.","Getränk wählen","Wähle einen cremigen Milchtee oder einen frischen Fruchttee.","Größe wählen","Die meisten Getränke gibt es mit 0,4 l oder 0,6 l.","Topping dazu","Milch- und Fruchttees kommen mit einem Topping deiner Wahl. Frag im Shop nach der aktuellen Auswahl.","Gut zu wissen","Kartenzahlung möglich","Barzahlung möglich","Pflanzliche Milch erhältlich","Sitzplätze vorhanden","Englisch wird gesprochen","Zum Mitnehmen","Interaktive Karte laden","Beim Laden der Karte wird eine Verbindung zu Google hergestellt. Siehe Datenschutz.","Impressum","Datenschutz","Zur Abholung bestellen ↗"],
+fr:["Comment ça marche","Votre bubble tea en trois étapes.","Choisissez une boisson","Un thé au lait crémeux ou un thé aux fruits frais.","Choisissez une taille","La plupart des boissons existent en 0,4 l ou 0,6 l.","Ajoutez un topping","Les thés au lait et aux fruits sont servis avec un topping au choix. Demandez la sélection du jour en boutique.","Bon à savoir","Paiement par carte accepté","Espèces acceptées","Lait végétal disponible","Places assises","On parle anglais","À emporter","Charger la carte interactive","Le chargement de la carte se connecte à Google. Voir Confidentialité.","Mentions légales","Confidentialité","Commander pour retrait ↗"],
+it:["Come funziona","Il tuo bubble tea in tre passi.","Scegli una bevanda","Un cremoso tè al latte o un fresco tè alla frutta.","Scegli il formato","La maggior parte delle bevande è da 0,4 l o 0,6 l.","Aggiungi un topping","I tè al latte e alla frutta hanno un topping a scelta. Chiedi in negozio la selezione di oggi.","Da sapere","Pagamento con carta accettato","Contanti accettati","Latte vegetale disponibile","Posti a sedere","Si parla inglese","Da asporto","Carica la mappa interattiva","Caricando la mappa ci si collega a Google. Vedi Privacy.","Note legali","Privacy","Ordina per il ritiro ↗"],
+es:["Cómo funciona","Tu bubble tea en tres pasos.","Elige una bebida","Un cremoso té con leche o un fresco té de frutas.","Elige un tamaño","La mayoría de las bebidas son de 0,4 l o 0,6 l.","Añade un topping","Los tés con leche y de frutas incluyen un topping a elegir. Pregunta en la tienda por la selección de hoy.","Conviene saber","Se acepta pago con tarjeta","Se acepta efectivo","Leche vegetal disponible","Hay asientos","Se habla inglés","Para llevar","Cargar mapa interactivo","Al cargar el mapa se conecta con Google. Ver Privacidad.","Aviso legal","Privacidad","Pedir para recoger ↗"],
+nl:["Zo werkt het","Jouw bubble tea in drie stappen.","Kies een drankje","Een romige melkthee of een frisse fruitthee.","Kies een formaat","De meeste dranken zijn er in 0,4 l of 0,6 l.","Voeg een topping toe","Melk- en fruitthee komen met een topping naar keuze. Vraag in de winkel naar de selectie van vandaag.","Goed om te weten","Pinnen mogelijk","Contant betalen mogelijk","Plantaardige melk beschikbaar","Zitplaatsen aanwezig","Engels gesproken","Om mee te nemen","Interactieve kaart laden","Bij het laden van de kaart wordt verbinding gemaakt met Google. Zie Privacy.","Juridische informatie","Privacy","Bestel om af te halen ↗"],
+zh:["点单流程","三步喝到你的珍珠奶茶。","选饮品","奶香浓郁的奶茶，或清爽的水果茶。","选规格","大多数饮品有 0.4 升或 0.6 升可选。","加配料","奶茶和水果茶可任选一种配料。具体可选配料请到店询问。","实用信息","支持刷卡","支持现金","提供植物奶","提供座位","可用英语交流","可外带","加载交互地图","加载地图将连接到 Google，详见隐私政策。","法律声明","隐私政策","下单自取 ↗"],
+ja:["ご注文の流れ","3ステップでバブルティーを。","ドリンクを選ぶ","クリーミーなミルクティーか、爽やかなフルーツティーから。","サイズを選ぶ","多くのドリンクは 0.4 l と 0.6 l からお選びいただけます。","トッピングを追加","ミルクティーとフルーツティーはお好みのトッピング付き。本日の内容は店頭でお尋ねください。","お役立ち情報","カード払い可","現金払い可","植物性ミルクあり","座席あり","英語対応可","テイクアウト可","インタラクティブ地図を読み込む","地図を読み込むと Google に接続されます。プライバシーをご覧ください。","法的表示","プライバシー","受け取り用に注文 ↗"],
+ko:["주문 방법","세 단계로 즐기는 버블티.","음료 고르기","크리미한 밀크티 또는 상큼한 과일티를 골라 보세요.","사이즈 고르기","대부분의 음료는 0.4 l 또는 0.6 l로 제공됩니다.","토핑 추가","밀크티와 과일티는 원하는 토핑이 포함됩니다. 오늘의 토핑은 매장에 문의하세요.","알아두세요","카드 결제 가능","현금 결제 가능","식물성 우유 가능","좌석 있음","영어 가능","테이크아웃 가능","인터랙티브 지도 불러오기","지도를 불러오면 Google에 연결됩니다. 개인정보 처리방침을 참고하세요.","법적 고지","개인정보 처리방침","픽업 주문 ↗"]
+};
+for(const l in RAW2){if(RAW2[l].length!==K2.length)console.error("i18n2 mismatch",l);K2.forEach((k,i)=>T[l][k]=RAW2[l][i]);
+  for(const k of["rate","rN"])T[l][k]=T[l][k].replace("588",CONFIG.reviews.count);}
+const MILK="Milk Teas",FRUIT="Fruit Teas",SNACK="Snacks";
+const m=(name,c,a,b,d,f,o={})=>({name,c,d,f,s:o.s,deal:o.deal,sizes:b==null?[[o.s||c===SNACK?"":"0.4 l",a]]:[["0.4 l",a],["0.6 l",b]]});
+const menuItems=[
+ m("Taro Bubble Milk",MILK,6.2,7.6,"dMilk"),m("Thai Bubble Milk",MILK,6.2,7.5,"dMilk"),m("Matcha Bubble Milk",MILK,6.5,7.1,"dMilk"),
+ m("Milk Brown Sugar",MILK,6.5,7.5,"dMilk"),m("Brown Sugar Tapioka Latte",MILK,6.5,7.5,"dTap"),m("Oreo Bubble Milk",MILK,7.1,8.1,"dMilk"),
+ m("Salted Caramel",MILK,7,7.9,"dSc"),m("Special Strawberry Blue Sky",MILK,8.5,null,"dSp",0,{s:1}),m("Special Mango Blue Sky",MILK,8.5,null,"dSp",0,{s:1}),
+ m("First Kiss",FRUIT,6.5,7.1,"dF",0),m("Melon Pop",FRUIT,6.9,7.4,"dF",1),m("Beauty Rose",FRUIT,6.9,7.4,"dF",2),m("Mango Dream",FRUIT,6.5,7.1,"dF",3),
+ m("Wild Blueberry",FRUIT,6.5,7.1,"dF",4),m("Infinity Passion",FRUIT,6.5,7.1,"dF",5),m("Refreshing Orange",FRUIT,6.1,6.7,"dF",6),m("Cherryberry",FRUIT,6.5,7.1,"dF",7),
+ m("Fruit Bomb",FRUIT,6.1,7.1,"dFB"),m("Peaches Tea",FRUIT,6.5,7.1,"dF2",8),m("Sweet Honeydew",FRUIT,5.9,null,"dF2",9),m("Sour Green Apple",FRUIT,6.5,7.1,"dF2",10),m("Magic Lychee",FRUIT,6.5,7.1,"dF2",11),
+ m("Buldak Cheese Cup",SNACK,4.7,null,"dSn")
+];
+let lang="en",activeCategory="all";
+const $=id=>document.getElementById(id);
+const grid=$("menuGrid"),statusEl=$("menuStatus"),search=$("menuSearch"),dialog=$("productDialog"),langSel=$("languageSelect");
+const money=n=>new Intl.NumberFormat(LOC[lang],{style:"currency",currency:"EUR"}).format(n);
+const priceText=it=>{const p=it.sizes.map(s=>s[1]);return p.length===1?money(p[0]):`${money(Math.min(...p))} – ${money(Math.max(...p))}`};
+function desc(l,it){const t=T[l],f=FL[l][it.f];return it.d==="dF"?t.dF.replace("{f}",f):it.d==="dF2"?`${t.tFruit} · ${f}`:it.d==="dFB"?t.tFruit:t[it.d]}
+const catLabel=c=>({[MILK]:T[lang].tMilk,[FRUIT]:T[lang].tFruit,[SNACK]:T[lang].tSnack})[c];
+const sizeLabel=it=>it.sizes.map(s=>s[0]).filter(Boolean).join(" / ")||(it.s?T[lang].sz:"");
 
-    // Opening hours are from the current local business listing, using Salzburg time.
-    const schedule={0:["11:00","21:00"],1:["11:00","19:30"],2:["11:00","19:30"],3:["11:00","19:30"],4:["11:00","19:30"],5:["11:00","21:00"],6:["11:00","21:00"]};
-    const dayNames=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    const formatter=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Vienna",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
-    function viennaNowParts(){
-      const parts=Object.fromEntries(formatter.formatToParts(new Date()).map(p=>[p.type,p.value]));
-      return {day:dayNames.indexOf(parts.weekday),time:`${parts.hour}:${parts.minute}`};
-    }
-    function toMinutes(s){const [h,m]=s.split(":").map(Number);return h*60+m;}
-    function updateHours(){
-      const now=viennaNowParts(),nowM=toMinutes(now.time),today=schedule[now.day];
-      document.querySelectorAll("#hoursBody tr").forEach(row=>row.classList.toggle("today",Number(row.dataset.day)===now.day));
-      const state=document.getElementById("openState"),note=document.getElementById("hoursNote");
-      const isOpen=nowM>=toMinutes(today[0])&&nowM<toMinutes(today[1]);
-      state.textContent=isOpen?"Open now":"Closed";state.className=`open-state ${isOpen?"open":"closed"}`;
-      if(isOpen){note.textContent=`Regular hours today: ${today[0]}–${today[1]} Salzburg local time. Public holidays and temporary changes may differ.`;return;}
-      let nextDay=now.day,daysAhead=0;
-      while(daysAhead<7){
-        nextDay=(nextDay+1)%7;daysAhead++;
-        if(schedule[nextDay]){
-          if(daysAhead===0&&nowM<toMinutes(schedule[nextDay][0]))break;
-          break;
-        }
-      }
-      if(nowM<toMinutes(today[0]))note.textContent=`Opens today at ${today[0]} (Salzburg local time). Public holidays and temporary changes may differ.`;
-      else note.textContent=`Next regular opening: ${dayNames[nextDay]} at ${schedule[nextDay][0]} (Salzburg local time). Public holidays and temporary changes may differ.`;
-    }
-    document.getElementById("year").textContent=new Date().getFullYear();
-    updateHours();
-    const toggle=document.getElementById("menuToggle"),nav=document.getElementById("navLinks");
-    toggle.addEventListener("click",()=>{
-      const open=nav.classList.toggle("mobile-open");
-      toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
-    });
-    nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("mobile-open");toggle.setAttribute("aria-expanded","false");}));
-    const backTop=document.getElementById("backTop");
-    window.addEventListener("scroll",()=>backTop.classList.toggle("visible",window.scrollY>550),{passive:true});
-    backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-    renderMenu();
-  </script>
+function renderMenu(){
+  const t=T[lang],term=search.value.trim().toLowerCase();
+  const shown=menuItems.filter(it=>(activeCategory==="all"||it.c===activeCategory)&&[it.name,desc("en",it),desc(lang,it),catLabel(it.c)].join(" ").toLowerCase().includes(term));
+  if(sortMode!=="def")shown.sort((x,y)=>(Math.min(...x.sizes.map(s=>s[1]))-Math.min(...y.sizes.map(s=>s[1])))*(sortMode==="low"?1:-1));
+  statusEl.textContent=t.st.replace("{n}",shown.length);
+  if(!shown.length){grid.innerHTML=`<div class="menu-empty">${t.empty}</div>`;return}
+  grid.innerHTML=shown.map(it=>`<article class="menu-card">
+    <div class="menu-card-top"><span class="menu-category">${catLabel(it.c)}${it.s?" · "+t.spec:""}</span><span class="menu-price">${priceText(it)}</span></div>
+    <h3>${it.name}</h3><p class="menu-desc">${desc(lang,it)}</p>
+    <div class="menu-card-bottom"><span class="size-label">${sizeLabel(it)}</span><button class="details-link" data-i="${menuItems.indexOf(it)}" aria-label="${t.det} ${it.name}">${t.det}</button></div></article>`).join("");
+}
+$("menuGrid").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)openDetails(+b.dataset.i)});
+$("menuTabs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;
+  document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderMenu();
+});
+search.addEventListener("input",renderMenu);
+function openDetails(i){
+  const it=menuItems[i],t=T[lang];
+  $("dialogCategory").textContent=catLabel(it.c);$("dialogTitle").textContent=it.name;$("dialogDescription").textContent=desc(lang,it);
+  $("dialogSizes").innerHTML=it.sizes.map(s=>`<div class="size-pill">${s[0]||(it.s?t.sz:"1×")}<strong>${money(s[1])}</strong></div>`).join("");
+  $("dialogNote").textContent=t.dNote;dialog.showModal();
+}
+$("dialogClose").addEventListener("click",()=>dialog.close());
+dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+
+// Opening hours (Salzburg time)
+const schedule=CONFIG.hours;
+const EN_DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const viennaFmt=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Vienna",weekday:"long",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const dayName=d=>new Date(2024,0,7+d).toLocaleDateString(LOC[lang],{weekday:"long"});
+const mins=s=>{const[h,mm]=s.split(":").map(Number);return h*60+mm};
+function updateHours(){
+  const t=T[lang],p=Object.fromEntries(viennaFmt.formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=EN_DAYS.indexOf(p.weekday),now=mins(`${p.hour}:${p.minute}`),[a,b]=schedule[day];
+  document.querySelectorAll("#hoursBody tr").forEach(r=>{const d=+r.dataset.day;r.classList.toggle("today",d===day);r.firstElementChild.textContent=dayName(d);r.lastElementChild.textContent=schedule[d].join(" – ")});
+  const open=now>=mins(a)&&now<mins(b),st=$("openState");
+  st.textContent=open?t.oOpen:t.oClosed;st.className="open-state "+(open?"open":"closed");
+  const hp=$("heroOpen");hp.textContent=open?`${t.oOpen} · ${b}`:t.oClosed;hp.className="open-state "+(open?"open":"closed");
+  const nd=(day+1)%7;
+  $("hoursNote").textContent=open?t.hN1.replace("{a}",a).replace("{b}",b):now<mins(a)?t.hN2.replace("{a}",a):t.hN3.replace("{d}",dayName(nd)).replace("{a}",schedule[nd][0]);
+}
+
+// Language
+const setAll=(sel,v,html)=>document.querySelectorAll(sel).forEach(e=>html?e.innerHTML=v:e.textContent=v);
+function applyText(t){
+  const a=document.querySelector(".announcement"),al=a.querySelector("a");a.firstChild.textContent=t.ann+" ";al.textContent=t.ord;
+  ["#navLinks a:nth-child(5)",".nav-actions .button-dark",".hero-buttons .button-coral",".visit-buttons a:nth-child(3)",".footer-links a:nth-child(5)"].forEach(s=>setAll(s,t.ord));
+  [["nMenu",1],["nStory",2],["nRev",3],["nVisit",4]].forEach(([k,i])=>setAll(`#navLinks a:nth-child(${i}),.footer-links a:nth-child(${i})`,t[k]));
+  setAll(".eyebrow",t.eyebrow);setAll("#heroTitle",t.h1,1);setAll(".hero-copy",t.hcopy);
+  setAll(".hero-buttons a:nth-child(1)",t.bMenu);setAll(".hero-buttons a:nth-child(2)",t.bShop);setAll(".hero-meta > span:last-child",t.rate);
+  [["t1",1],["t2",2],["t3",3]].forEach(([k,i])=>{document.querySelector(`.trust-item:nth-child(${i})`).lastChild.textContent=" "+t[k]});
+  setAll(".menu-section .section-kicker",t.mK);setAll(".menu-section .section-title",t.mT);setAll(".menu-section .section-intro",t.mI);
+  [["all","tAll"],["Milk Teas","tMilk"],["Fruit Teas","tFruit"],["Snacks","tSnack"]].forEach(([c,k])=>setAll(`.tab[data-category="${c}"]`,t[k]));
+  search.placeholder=t.ph;search.setAttribute("aria-label",t.ph);
+  setAll(".menu-footnote > div",t.foot,1);setAll(".menu-order",t.full);
+  setAll("#story .section-kicker",t.sK);setAll("#story h2",t.sT);setAll(".feature-copy p:nth-of-type(1)",t.sP1);setAll(".feature-copy p:nth-of-type(2)",t.sP2);setAll("#story .button-light",t.site);
+  setAll("#reviews .section-top .section-kicker",t.rK);setAll("#reviews .section-title",t.rT);setAll("#reviews .section-intro",t.rI);
+  setAll(".rating-panel .section-kicker",t.rS);setAll(".rating-panel p",t.rN);setAll(".rating-panel .button",t.rB);
+  document.querySelectorAll(".review-meta span")[1].textContent=`Lieferando · 5/5 · ${new Date(2026,4,1).toLocaleDateString(LOC[lang],{dateStyle:"medium"})} · ${t.trDE}`;
+  setAll("#visit .section-kicker",t.vK);setAll("#visit .section-title",t.vT);setAll("#visit .section-intro",t.vI);
+  setAll(".visit-info .info-card:first-child h3",t.vShop);
+  const al2=document.querySelectorAll(".address-line strong");al2[0].textContent=t.vAddr;al2[1].textContent=t.vCall;
+  setAll(".visit-buttons a:nth-child(1)",t.vDir);setAll(".visit-buttons a:nth-child(2)",t.vMap);setAll(".hours-head h3",t.hT);
+  setAll(".visit-info .info-card:last-child h3",t.fol);setAll(".social-row a:last-child",t.web);
+  setAll(".footer-main p",t.fT);setAll(".footer-bottom span:last-child",t.fN);setAll(".modal-action",t.dOrd);
+}
+function setLang(l,save){
+  if(!T[l])l="en";lang=l;document.documentElement.lang=l;langSel.value=l;
+  if(save)try{localStorage.setItem("bc-lang",l)}catch(e){}
+  applyText(T[l]);applyExtra(T[l]);renderMenu();updateHours();
+  if(dialog.open)dialog.close();
+}
+function detectLang(){
+  const q=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase();if(T[q])return q;
+  try{const s=localStorage.getItem("bc-lang");if(T[s])return s}catch(e){}
+  for(const x of navigator.languages||[navigator.language]){const c=(x||"").slice(0,2).toLowerCase();if(T[c])return c}
+  return "en";
+}
+langSel.addEventListener("change",e=>setLang(e.target.value,true));
+
+// UI
+$("year").textContent=new Date().getFullYear();
+const toggle=$("menuToggle"),nav=$("navLinks");
+toggle.addEventListener("click",()=>{const o=nav.classList.toggle("mobile-open");toggle.setAttribute("aria-expanded",String(o))});
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("mobile-open");toggle.setAttribute("aria-expanded","false")}));
+const backTop=$("backTop");
+addEventListener("scroll",()=>backTop.classList.toggle("visible",scrollY>550),{passive:true});
+backTop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+const SORT={en:["Sort","Menu order","Price: low to high","Price: high to low"],de:["Sortieren","Reihenfolge der Karte","Preis: aufsteigend","Preis: absteigend"],fr:["Trier","Ordre de la carte","Prix : croissant","Prix : décroissant"],it:["Ordina","Ordine del menu","Prezzo: crescente","Prezzo: decrescente"],es:["Ordenar","Orden de la carta","Precio: de menor a mayor","Precio: de mayor a menor"],nl:["Sorteren","Volgorde van het menu","Prijs: laag naar hoog","Prijs: hoog naar laag"],zh:["排序","菜单顺序","价格从低到高","价格从高到低"],ja:["並べ替え","メニュー順","価格が安い順","価格が高い順"],ko:["정렬","메뉴 순서","가격 낮은 순","가격 높은 순"]};
+for(const l in SORT)["sortL","sDef","sLow","sHigh"].forEach((k,i)=>T[l][k]=SORT[l][i]);
+let sortMode="def";
+$("menuSort").addEventListener("change",e=>{sortMode=e.target.value;renderMenu()});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const td=v=>v?esc(v):'<mark class="todo">[TO FILL / ERGÄNZEN]</mark>';
+function legalHTML(kind){
+  const L=CONFIG.legal,de=lang==="de",addr=`${esc(L.street)}<br>${esc(L.zip)}, ${de?"Österreich":"Austria"}`;
+  if(kind==="imp")return de?
+   `<p><strong>${td(L.name)}</strong><br>Inhaber/in: ${td(L.owner)}<br>${addr}</p><p>Tel.: ${esc(L.phone)}<br>E-Mail: ${td(L.email)}</p><p>Unternehmensgegenstand: Gastronomie (Bubble-Tea-Shop)<br>UID-Nr.: ${td(L.uid)}<br>Firmenbuchnummer (falls eingetragen): ${td(L.fn)}<br>Kammer: Wirtschaftskammer Salzburg<br>Gewerbebehörde: Magistrat der Stadt Salzburg<br>Anwendbare Vorschriften: Gewerbeordnung (www.ris.bka.gv.at)</p>`:
+   `<p><strong>${td(L.name)}</strong><br>Owner: ${td(L.owner)}<br>${addr}</p><p>Phone: ${esc(L.phone)}<br>E-mail: ${td(L.email)}</p><p>Business: gastronomy (bubble tea shop)<br>VAT ID (UID): ${td(L.uid)}<br>Commercial register no. (if registered): ${td(L.fn)}<br>Chamber: Wirtschaftskammer Salzburg<br>Trade authority: Magistrat der Stadt Salzburg<br>Applicable regulations: Gewerbeordnung (www.ris.bka.gv.at)</p>`;
+  return de?
+   `<h3>Verantwortlicher</h3><p>${td(L.name)}, ${esc(L.street)}, ${esc(L.zip)}, E-Mail: ${td(L.email)}</p><h3>Was diese Seite tut</h3><p>Diese Website ist eine statische Informationsseite. Sie verwendet keine Cookies, keine Analyse- und keine Werbe-Tracker. Es werden Systemschriften genutzt, es werden keine Daten an Schriftanbieter gesendet.</p><h3>Google Maps</h3><p>Die Karte wird erst nach Klick auf „Interaktive Karte laden“ geladen. Dann werden IP-Adresse und Browserdaten an Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland) übermittelt und ggf. von Google LLC in den USA verarbeitet. Rechtsgrundlage: Ihre Einwilligung (Art. 6 Abs. 1 lit. a DSGVO).</p><h3>Spracheinstellung</h3><p>Die gewählte Sprache wird im Browser gespeichert (localStorage, Schlüssel „bc-lang“) und verlässt Ihr Gerät nicht. Rechtsgrundlage: berechtigtes Interesse an einer funktionierenden Seite (Art. 6 Abs. 1 lit. f DSGVO).</p><h3>Hosting</h3><p>Unser Hosting-Anbieter (${td(L.host)}) verarbeitet technische Server-Logs (IP-Adresse, Zeitpunkt, aufgerufene Seite), um die Seite auszuliefern und abzusichern.</p><h3>Links</h3><p>Links zu Lieferando, Instagram, Facebook und Google Maps führen auf externe Seiten; dort gelten deren eigene Datenschutzerklärungen.</p><h3>Ihre Rechte</h3><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Beschwerden richten Sie an die Datenschutzbehörde (www.dsb.gv.at).</p>`:
+   `<h3>Controller</h3><p>${td(L.name)}, ${esc(L.street)}, ${esc(L.zip)}, e-mail: ${td(L.email)}</p><h3>What this page does</h3><p>This website is a static information page. It uses no cookies, analytics or advertising trackers. It uses system fonts, so no data is sent to font providers.</p><h3>Google Maps</h3><p>The map loads only after you click “Load interactive map”. Your IP address and browser data are then sent to Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Ireland) and may be processed by Google LLC in the USA. Legal basis: your consent (Art. 6(1)(a) GDPR).</p><h3>Language setting</h3><p>Your chosen language is saved in your browser (localStorage, key “bc-lang”) and never leaves your device. Legal basis: legitimate interest in a working site (Art. 6(1)(f) GDPR).</p><h3>Hosting</h3><p>Our hosting provider (${td(L.host)}) processes technical server logs (IP address, time, requested page) to deliver and secure the site.</p><h3>Links</h3><p>Links to Lieferando, Instagram, Facebook and Google Maps lead to external sites with their own privacy policies.</p><h3>Your rights</h3><p>Access, rectification, erasure, restriction, portability and objection. Complaints can be made to the Austrian Data Protection Authority (www.dsb.gv.at).</p>`;
+}
+const legalDlg=$("legalDialog");
+document.querySelectorAll("[data-legal]").forEach(b=>b.addEventListener("click",()=>{
+  $("legalTitle").textContent=T[lang][b.dataset.legal];$("legalBody").innerHTML=legalHTML(b.dataset.legal);legalDlg.showModal();}));
+$("legalClose").addEventListener("click",()=>legalDlg.close());
+legalDlg.addEventListener("click",e=>{if(e.target===legalDlg)legalDlg.close()});
+$("mapLoad").addEventListener("click",()=>{
+  const f=document.createElement("iframe");f.title="Google Map: Boba & Chill, Rudolfskai 4, Salzburg";f.allowFullscreen=true;
+  f.src="https://www.google.com/maps?q=Boba%20and%20Chill%2C%20Rudolfskai%204%2C%205020%20Salzburg%2C%20Austria&output=embed";
+  $("mapGate").replaceWith(f);
+});
+const INFO={card:"gCard",cash:"gCash",plant:"gPlant",seat:"gSeat",eng:"gEng",take:"gTake"};
+function applyExtra(t){
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  document.querySelectorAll("[data-legal]").forEach(e=>e.textContent=t[e.dataset.legal]);
+  const on=Object.keys(INFO).filter(k=>CONFIG.info[k]);
+  $("goodCard").hidden=!on.length;$("goodList").innerHTML=on.map(k=>`<li>${t[INFO[k]]}</li>`).join("");
+  document.querySelector(".hero-meta strong").textContent=`${CONFIG.reviews.rating} / 5`;
+  document.querySelector(".rating-big").firstChild.textContent=CONFIG.reviews.rating;
+  document.querySelectorAll(".announcement a,.nav-actions .button-dark,.menu-order,.modal-action").forEach(e=>e.href=CONFIG.orderUrl);
+  setAll(".modal-action",t.dOrd.replace("Lieferando",CONFIG.orderName));
+  $("menuSort").setAttribute("aria-label",t.sortL);
+  const b=CONFIG.banner,txt=b.text[lang]||b.text.en||"",n=$("notice");
+  n.hidden=!txt||(b.until&&new Date().toISOString().slice(0,10)>b.until);n.textContent=txt;
+}
+setLang(detectLang(),false);
+setInterval(updateHours,60000);
+</script>
 </body>
 </html>
